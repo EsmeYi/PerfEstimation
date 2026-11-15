@@ -8,8 +8,8 @@
     "sha256": "07200619ed9360af4f1d40d10dce24195c1ae7967b6c2d15e57043cd1fd04898"
   },
   "README.md": {
-    "bytes": 5389,
-    "sha256": "44e60da6984a6004fefe560bc95efb56113ae35dd94668a569e8a8c96a424d5d"
+    "bytes": 5529,
+    "sha256": "c6155014c785a4e851977335b5e542a1139f2fc5a07d0df6eb1b2c4b60304008"
   },
   "archive/README.md": {
     "bytes": 248,
@@ -36,12 +36,12 @@
     "sha256": "54850ee1a6e3a28e5b7bd157693e5ec82be8323f8e8a488a15b09a83537c5313"
   },
   "artifacts/SHA256SUMS": {
-    "bytes": 1132,
-    "sha256": "b6b0ad32726321abd1749eae6530cbfd6c838eddf36c74fcfe15598894468db5"
+    "bytes": 2254,
+    "sha256": "51912de5511e0374269a1136c16d9b56bad92adc37ffbd087ab0d7d154a8460d"
   },
   "artifacts/manifest.json": {
-    "bytes": 8140,
-    "sha256": "cd86ce4524d38731b4c8fbd887e7817c1821f441d052e4465414c458c710ea70"
+    "bytes": 12643,
+    "sha256": "935978af42c9364af24a1666dcd615188241a027465c0141ccf6808fa508f82a"
   },
   "checkpoints/.gitkeep": {
     "bytes": 0,
@@ -129,23 +129,23 @@
   },
   "docs/ARTIFACTS.md": {
     "bytes": 1826,
-    "sha256": "6c200ab319ddfe2861f5f80f170284f293435c99071593d6b9bac3d31b5276de"
+    "sha256": "16974f7f9c968a3d9f18d0c7639e47356fb359280ba8e47343c98c6e121169a9"
   },
   "docs/DATA_AND_LICENSING.md": {
     "bytes": 1443,
     "sha256": "5251a73e22d3723babd84618570bc611ce1a95cb6ba37127db299a38563f4532"
   },
   "docs/REPRODUCING.md": {
-    "bytes": 9250,
-    "sha256": "0d7cd467e1e746eae7e5ffe56117fe7e00e5cdac7a7ec3cdbb861c34d1009df2"
+    "bytes": 9237,
+    "sha256": "4583c2ec882ce88880f843386d521efcb12666b2384a646af869c3b8c1a6d2e5"
   },
   "docs/RESULT_MAP.md": {
     "bytes": 2125,
     "sha256": "2dbfc95a1b6879713c049bbb87885a790f50f2d40d32eaa5aacd9ebcfc3a2dee"
   },
   "docs/VALIDATION.md": {
-    "bytes": 2054,
-    "sha256": "2933cee99831ee9edefdd167f75beabef13516e4be0759c14efe2e139d4e58f0"
+    "bytes": 2389,
+    "sha256": "23f1f6ba553a6de69a3dfd06e9be85e06e7866702fb74441451302902a63ba27"
   },
   "environment/arrhenius-freeze.txt": {
     "bytes": 16513,
@@ -506,6 +506,14 @@
   "provenance/portability_changes.json": {
     "bytes": 3410,
     "sha256": "a3b40eee3069de429bffb893d6706859479ee1473ee7ede8f6c71175b18e625f"
+  },
+  "provenance/pretrained_cpu_smoke_20261115.json": {
+    "bytes": 352,
+    "sha256": "d436595d5199d876f18cf7d3362126062c63b14129aa7255fb7c58d391412b75"
+  },
+  "provenance/pretrained_export_20261110.json": {
+    "bytes": 213,
+    "sha256": "a4028159f2916105cd6d5e0e37fa3a8c650caaf36cd85f189d9e0c22ac701a6c"
   },
   "provenance/pretrained_initialization/codebert/pretrained_config.json": {
     "bytes": 160,

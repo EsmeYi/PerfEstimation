@@ -1,0 +1,18 @@
+[
+  {
+    "model": "codebert_joint",
+    "seed": 42,
+    "n": 2,
+    "device": "cpu",
+    "torch": "2.7.0",
+    "max_abs_log_prediction_difference": 3.398592397507727e-07
+  },
+  {
+    "model": "unixcoder_joint",
+    "seed": 42,
+    "n": 2,
+    "device": "cpu",
+    "torch": "2.7.0",
+    "max_abs_log_prediction_difference": 1.607894428712342e-08
+  }
+]

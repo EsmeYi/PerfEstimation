@@ -37,6 +37,8 @@ Large artifacts are distributed through the [Release](https://github.com/EsmeYi/
 python3 tools/download_artifacts.py --list
 python3 tools/download_artifacts.py --group data
 python3 tools/download_artifacts.py --model compact_ia_joint --seed 42
+# Final pretrained examples (IPC-only or joint, seeds 42/43/44):
+python3 tools/download_artifacts.py --model unixcoder_joint --seed 42
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -74,7 +76,7 @@ Detailed commands, validation-search stages, compute requirements, and historica
 | `results/` | Predictions, per-seed metrics, overlap witnesses, inference measurements |
 | `experiments/` | Versioned training implementations, including the final four-condition pretrained study |
 | `tools/` | Offline result reconstruction, downloads, evaluation, training dispatch, overlap audit, timing |
-| `artifacts/manifest.json` | Downloadable files, hashes, and explicitly pending checkpoints |
+| `artifacts/manifest.json` | All 24 available source-encoder exports, corpus archive, and hashes |
 | `environment/` | Dependency pins and observed GPU environment records |
 | `provenance/` | Source snapshots, corpus hashes, package integrity manifest |
 | `archive/` | Historical 30-minute results/documentation; not the current comparison |

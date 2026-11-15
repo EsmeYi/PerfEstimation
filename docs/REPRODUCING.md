@@ -56,7 +56,7 @@ python tools/evaluate.py --model compact_ia_joint --seed 42 --scope filtered
 
 `--scope original` evaluates the original first2,000 test functions, `full` all17,301, and `filtered` the fixed12,600-function overlap-filtered subset. All use the same archived Ridge coefficients. Source tokenization is cached under `generated/full_cache/` with raw-file and tokenizer fingerprints. Use `--output` to retain multiple evaluations, `--device cpu` for CPU inference, or `--limit 2` for a short forward check.
 
-Models accepted by this evaluator are `compact_ipc`, `compact_bpe_joint`, `compact_ia_joint`, `codebert_ipc`, `codebert_joint`, `unixcoder_ipc`, and `unixcoder_joint`. For the final pretrained checkpoints, download the matching model/seed only when listed as available by the manifest; otherwise retrain using section5. No historical30-minute checkpoint is used as a replacement.
+Models accepted by this evaluator are `compact_ipc`, `compact_bpe_joint`, `compact_ia_joint`, `codebert_ipc`, `codebert_joint`, `unixcoder_ipc`, and `unixcoder_joint`. All final pretrained checkpoints are now available: use, for example, `python3 tools/download_artifacts.py --model unixcoder_joint --seed 42`. No historical30-minute checkpoint is used as a replacement.
 
 The older `tools/evaluate_compact.py` additionally supports the archived alignment-only encoder and assembly branch. It requires rebuilt training caches and refits the original5,000-function Ridge:
 
@@ -123,7 +123,7 @@ python tools/benchmark_inference.py
 
 The overlap audit streams all309,913 training functions against all17,301 test functions. It uses normalized lexical token5-gram set Jaccard, complete prefix-filter candidate retrieval at threshold.8, exact hashed-shingle intersections, and thresholds.8/.9/.95. It exports witnesses and masks without consulting model predictions. At.9,12,600 full-test and1,398 original-sample functions remain. This sensitivity analysis is not a project-disjoint train/test construction.
 
-Timing uses one physical GPU for all requested architectures, float32, length512, batch sizes1/16,20warmups and100synchronized repetitions. It times source encoding plus a dimension-matched scalar linear readout, records PyTorch allocated/reserved peaks, and measures host tokenization separately. Reference timings used archived earlier pretrained weights with the same source architectures; the portable timing command uses the final weights when available. Timings will depend on hardware/runtime.
+Timing uses one physical GPU for all requested architectures, float32, length512, batch sizes1/16,20warmups and100synchronized repetitions. It times source encoding plus a dimension-matched scalar linear readout, records PyTorch allocated/reserved peaks, and measures host tokenization separately. Reference timings used archived earlier pretrained weights with the same source architectures; the portable timing command uses the downloaded final weights. Timings will depend on hardware/runtime.
 
 ## 7. Cluster submission
 

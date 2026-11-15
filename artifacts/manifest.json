@@ -153,81 +153,189 @@
       "asset_bytes": 500314508,
       "asset_sha256": "ab184c0d7228ada8b8891b6b63bf12a2f579091e9daa49eb3737ff0d619fb64b",
       "path": "data/raw"
+    },
+    {
+      "group": "pretrained",
+      "name": "codebert_ipc_seed42",
+      "asset": "codebert_ipc_seed42.pt.gz",
+      "asset_bytes": 462260071,
+      "asset_sha256": "8cc136203ac03563ab95e25c9ff9854c426a3ffd263f1f3d9c157b0aaa5cf8db",
+      "path": "checkpoints/pretrained/codebert_ipc_seed42.pt",
+      "bytes": 496302349,
+      "sha256": "e998a202ebad4a94a8057888cda994d49523a374bb55414fb0c25f60932de818",
+      "seed": 42,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "codebert_ipc"
+    },
+    {
+      "group": "pretrained",
+      "name": "codebert_ipc_seed43",
+      "asset": "codebert_ipc_seed43.pt.gz",
+      "asset_bytes": 462257578,
+      "asset_sha256": "6d49e9e95290ecc20dcd36e25c3b518a4ee10cd3dc3da5810cb3c4302058ca59",
+      "path": "checkpoints/pretrained/codebert_ipc_seed43.pt",
+      "bytes": 496302349,
+      "sha256": "dc094a964fd39d1e8e98b550ac4414a73ae0721241d73b6bcf849c6b38422d2f",
+      "seed": 43,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "codebert_ipc"
+    },
+    {
+      "group": "pretrained",
+      "name": "codebert_ipc_seed44",
+      "asset": "codebert_ipc_seed44.pt.gz",
+      "asset_bytes": 462261953,
+      "asset_sha256": "a3eed84fccef271acf3699fa13b5451148a6e382353753716e3f10350197d0e4",
+      "path": "checkpoints/pretrained/codebert_ipc_seed44.pt",
+      "bytes": 496302349,
+      "sha256": "242dd5d84df12abd09010760f91c1b3d09a28672403985792f359feba8fec006",
+      "seed": 44,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "codebert_ipc"
+    },
+    {
+      "group": "pretrained",
+      "name": "codebert_joint_seed42",
+      "asset": "codebert_joint_seed42.pt.gz",
+      "asset_bytes": 462259456,
+      "asset_sha256": "e7139234cebdca85c96d5b1865fc5f5bd62a5d8427c75d7a16916c07006245f2",
+      "path": "checkpoints/pretrained/codebert_joint_seed42.pt",
+      "bytes": 496302759,
+      "sha256": "e1ae2cf4010662f240b77a86f18a424f3342ab7fc486b15019fb2a2641afaef9",
+      "seed": 42,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "codebert_joint"
+    },
+    {
+      "group": "pretrained",
+      "name": "codebert_joint_seed43",
+      "asset": "codebert_joint_seed43.pt.gz",
+      "asset_bytes": 462259736,
+      "asset_sha256": "884eb53211d114a43705e50f7c72ffcd91c7cc646bd8dc5b2dea781daf187524",
+      "path": "checkpoints/pretrained/codebert_joint_seed43.pt",
+      "bytes": 496302759,
+      "sha256": "59bbed27706a728944e192a1067ddfb88f837fbb8a1db90851c64f01bfc8a80d",
+      "seed": 43,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "codebert_joint"
+    },
+    {
+      "group": "pretrained",
+      "name": "codebert_joint_seed44",
+      "asset": "codebert_joint_seed44.pt.gz",
+      "asset_bytes": 462259484,
+      "asset_sha256": "db92a80d5079e37a160e970abd2ef3e4deb23f14fd265395ce511b244c588837",
+      "path": "checkpoints/pretrained/codebert_joint_seed44.pt",
+      "bytes": 496302759,
+      "sha256": "020f0b1d804c9ddb91da35f973cc69358eba1e1c2cc86e54e6d72a52ff07c093",
+      "seed": 44,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "codebert_joint"
+    },
+    {
+      "group": "pretrained",
+      "name": "unixcoder_ipc_seed42",
+      "asset": "unixcoder_ipc_seed42.pt.gz",
+      "asset_bytes": 466412065,
+      "asset_sha256": "1d568be31d0a979d8ba4d42cef0132f8c5e22b0812cd706cc11af4d480aa50e0",
+      "path": "checkpoints/pretrained/unixcoder_ipc_seed42.pt",
+      "bytes": 501438938,
+      "sha256": "783ef4fd8b05dfc9358b4f966c2a82c685c14f050736971e4f52de5a60a57b4d",
+      "seed": 42,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "unixcoder_ipc"
+    },
+    {
+      "group": "pretrained",
+      "name": "unixcoder_ipc_seed43",
+      "asset": "unixcoder_ipc_seed43.pt.gz",
+      "asset_bytes": 466415325,
+      "asset_sha256": "ee19bec5e8a40952c382bcbc1b59ab0a7523ecf9b18f647a2b9cd6c8290637cc",
+      "path": "checkpoints/pretrained/unixcoder_ipc_seed43.pt",
+      "bytes": 501438938,
+      "sha256": "48ce519834f2995454210b45a0150434965c4c36c9c0f2418cd281ffe7c433d8",
+      "seed": 43,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "unixcoder_ipc"
+    },
+    {
+      "group": "pretrained",
+      "name": "unixcoder_ipc_seed44",
+      "asset": "unixcoder_ipc_seed44.pt.gz",
+      "asset_bytes": 466414356,
+      "asset_sha256": "260f6b417460fc92ca73f93fc1fac671fd6847e7e0c1f4138c2647ff30abddab",
+      "path": "checkpoints/pretrained/unixcoder_ipc_seed44.pt",
+      "bytes": 501438938,
+      "sha256": "913159101aeb0829f6c7f9cdda2276685bf099973e8c4b8edc803735b93f4ce0",
+      "seed": 44,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "unixcoder_ipc"
+    },
+    {
+      "group": "pretrained",
+      "name": "unixcoder_joint_seed42",
+      "asset": "unixcoder_joint_seed42.pt.gz",
+      "asset_bytes": 466411373,
+      "asset_sha256": "25280b198f53847daf49b8ae69431e37f579c0b3df498bce1afc68c51dd46750",
+      "path": "checkpoints/pretrained/unixcoder_joint_seed42.pt",
+      "bytes": 501439412,
+      "sha256": "2544fc12618080895862d77a9a5c2f24247972491d5cbb066dffd1682c6ad980",
+      "seed": 42,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "unixcoder_joint"
+    },
+    {
+      "group": "pretrained",
+      "name": "unixcoder_joint_seed43",
+      "asset": "unixcoder_joint_seed43.pt.gz",
+      "asset_bytes": 466412217,
+      "asset_sha256": "c5bfcbcd99b5dc1a13f8e7b9f16c7e18a15dac94d8133e11e668d75c76a0875e",
+      "path": "checkpoints/pretrained/unixcoder_joint_seed43.pt",
+      "bytes": 501439412,
+      "sha256": "3948d7437c91c1103aff7f81f1e11fe804f6d9405ed366629cbf31e8ac59e0ac",
+      "seed": 43,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "unixcoder_joint"
+    },
+    {
+      "group": "pretrained",
+      "name": "unixcoder_joint_seed44",
+      "asset": "unixcoder_joint_seed44.pt.gz",
+      "asset_bytes": 466414031,
+      "asset_sha256": "a7ad60899cc7395601a5489410a9bb68f64a32fe6bc568eb2d8834e6de446022",
+      "path": "checkpoints/pretrained/unixcoder_joint_seed44.pt",
+      "bytes": 501439412,
+      "sha256": "0766705c70db9cdae99676f763d2d8f3b379c9bca09314d4df5e7a6829666d7a",
+      "seed": 44,
+      "updates": 9762,
+      "resumable": false,
+      "precision": "unchanged float32 tensors",
+      "model": "unixcoder_joint"
     }
   ],
-  "pending_assets": [
-    {
-      "model": "codebert_ipc",
-      "seed": 42,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "codebert_ipc",
-      "seed": 43,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "codebert_ipc",
-      "seed": 44,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "codebert_joint",
-      "seed": 42,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "codebert_joint",
-      "seed": 43,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "codebert_joint",
-      "seed": 44,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "unixcoder_ipc",
-      "seed": 42,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "unixcoder_ipc",
-      "seed": 43,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "unixcoder_ipc",
-      "seed": 44,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "unixcoder_joint",
-      "seed": 42,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "unixcoder_joint",
-      "seed": 43,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    },
-    {
-      "model": "unixcoder_joint",
-      "seed": 44,
-      "status": "not_uploaded",
-      "reason": "final9762-update exports requested; retrieval blocked by Arrhenius login availability"
-    }
-  ],
-  "coverage": "rawdata and12compact evaluation checkpoints; all final predictions and training recipes tracked in Git"
+  "pending_assets": [],
+  "coverage": "raw data; 12 compact and 12 final 9,762-update pretrained source-evaluation checkpoints; all final predictions and training recipes tracked in Git",
+  "updated": "2026-11-15"
 }

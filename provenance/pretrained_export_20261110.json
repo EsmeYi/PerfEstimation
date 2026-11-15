@@ -1,0 +1,7 @@
+{
+  "models": 24,
+  "total_compressed_bytes": 6066756589,
+  "exported_at": "2026-11-10T16:51:44+0100",
+  "roundtrip_pretrained_tensors": "torch.equal for every source/head tensor",
+  "all_evaluation_only": true
+}
