@@ -150,8 +150,8 @@
     {
       "group": "data",
       "asset": "ipc-data.tar.gz",
-      "asset_bytes": 500314508,
-      "asset_sha256": "ab184c0d7228ada8b8891b6b63bf12a2f579091e9daa49eb3737ff0d619fb64b",
+      "asset_bytes": 342728857,
+      "asset_sha256": "dbd0e4d5d6e31b3623746c526d9b8de3a57df647444d9d12d48e548afc7d3313",
       "path": "data/raw"
     },
     {

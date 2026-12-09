@@ -12,6 +12,6 @@ Downloadable assets, their compressed sizes, and their compressed/uncompressed S
 
 The public pretrained initializations remain available from their original providers and are pinned by commit in this package. They are separate from task-adapted final weights. All final compact and pretrained comparison checkpoints are downloadable; the complete training code and data also support fresh retraining.
 
-Evaluation exports omit optimizer state, sampler position, and RNG state. Do not resume training from them. Run fresh training in a separate package copy.
+Released checkpoints omit optimizer state, sampler position, and RNG state, so they cannot be used to resume training.
 
 All reported full-test predictions and fixed Ridge readouts are tracked in Git, so verifying the reported metrics does not require downloading model weights.

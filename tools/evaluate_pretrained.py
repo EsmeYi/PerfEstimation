@@ -1,4 +1,4 @@
-"""Compatibility entry point for the FINAL fixed9762-update pretrained models."""
+"""Evaluate the final pretrained models (9,762 updates)."""
 from pathlib import Path
 import argparse,subprocess,sys
 ap=argparse.ArgumentParser();ap.add_argument('--model',choices=['codebert','unixcoder'],required=True);ap.add_argument('--condition',choices=['ipc','joint'],default='ipc');ap.add_argument('--seed',type=int,choices=[42,43,44],default=42);ap.add_argument('--scope',choices=['original','full','filtered'],default='original');ap.add_argument('--output',type=Path);a=ap.parse_args()

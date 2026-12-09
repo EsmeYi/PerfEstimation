@@ -6,4 +6,4 @@ AnghaBench is described by Da Silva et al., *AnghaBench: A Suite with One Millio
 
 CodeBERT and UniXcoder are upstream Microsoft pretrained models. Their original initialization commits, tokenizer metadata and configs are retained under `provenance/pretrained_initialization/` and `data/pretrained_metadata/`. Upstream model terms continue to apply. The downloader obtains initializations only through the explicit preparation command.
 
-The current repository is an identified author replication snapshot. An author-owned-code redistribution license has not been selected on the author's behalf. Historical provenance paths may identify the original experimental machines; no anonymous-artifact claim is made.
+A license for the code in this repository has not been chosen yet.

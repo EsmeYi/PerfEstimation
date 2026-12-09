@@ -1,4 +1,4 @@
-"""Link evaluation-only compact exports into the run paths the training scripts use; refuses to overwrite any run checkpoint."""
+"""Link downloaded compact checkpoints into the run directories expected by the evaluation scripts."""
 import argparse,json
 from pathlib import Path
 P=Path(__file__).resolve().parents[1];E=P/'experiments'

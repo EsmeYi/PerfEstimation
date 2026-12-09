@@ -43,8 +43,8 @@
     "probe_indices_sha256": "ff62f51865a9c3e52507f2d4744ac8a8703265179030ebf5b639b83a847cf0d6",
     "test_n": 2000,
     "validation_n": 2000,
-    "gpu": "Arrhenius GH200",
-    "environment": "ARM Python3.13.5,PyTorch2.9.1, recorded existing Arrhenius env",
+    "gpu": "NVIDIA GH200",
+    "environment": "ARM Python3.13.5,PyTorch2.9.1, recorded existing cluster environment",
     "preserve_historical_30min_runs": true
   },
   "summary": {

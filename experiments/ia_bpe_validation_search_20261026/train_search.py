@@ -108,7 +108,7 @@ def main():
         validation_manifest_sha256=hashlib.sha256((BASE/'validation_data/manifest.json').read_bytes()).hexdigest())
     if args.preflight:
         load_encoder_class();print('PREFLIGHT_OK '+json.dumps(config),flush=True);return
-    if not torch.cuda.is_available():raise RuntimeError('Slurm GPU allocation required')
+    if not torch.cuda.is_available():raise RuntimeError('A CUDA GPU is required')
     run=BASE/'trials'/f'trial_{trial:02d}';run.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4);random.seed(42);np.random.seed(42);torch.manual_seed(42)
     torch.backends.cudnn.benchmark=False

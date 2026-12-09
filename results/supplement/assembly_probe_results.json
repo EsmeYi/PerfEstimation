@@ -1,6 +1,6 @@
 {
   "42": {
-    "checkpoint": "/proj/berzelius-2026-145/users/x_liryi/ia_bpe_validation_search_20261026/trials/trial_07/checkpoint.pt",
+    "checkpoint": "<workdir>/ia_bpe_validation_search_20261026/trials/trial_07/checkpoint.pt",
     "step": 9762,
     "n_probe_train": 5000,
     "ridge_alpha": 1,
@@ -18,7 +18,7 @@
     }
   },
   "43": {
-    "checkpoint": "/proj/berzelius-2026-145/users/x_liryi/ia_bpe_tuned_multiseed_20261027/runs/IA_seed43/checkpoint.pt",
+    "checkpoint": "<workdir>/ia_bpe_tuned_multiseed_20261027/runs/IA_seed43/checkpoint.pt",
     "step": 9762,
     "n_probe_train": 5000,
     "ridge_alpha": 1,
@@ -36,7 +36,7 @@
     }
   },
   "44": {
-    "checkpoint": "/proj/berzelius-2026-145/users/x_liryi/ia_bpe_tuned_multiseed_20261027/runs/IA_seed44/checkpoint.pt",
+    "checkpoint": "<workdir>/ia_bpe_tuned_multiseed_20261027/runs/IA_seed44/checkpoint.pt",
     "step": 9762,
     "n_probe_train": 5000,
     "ridge_alpha": 1,

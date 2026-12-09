@@ -10,7 +10,7 @@
   "models": {
     "compact": {
       "parameters": 7517696,
-      "weights": "/proj/berzelius-2026-145/users/x_liryi/revision_eval_20261109/ipc-replication/checkpoints/IA_seed42.pt",
+      "weights": "<workdir>/revision_eval_20261109/ipc-replication/checkpoints/IA_seed42.pt",
       "tokenization": {
         "host": "same compute node, sequential256 sources",
         "n": 256,
@@ -47,7 +47,7 @@
     },
     "codebert": {
       "parameters": 124055040,
-      "weights": "/proj/berzelius-2026-145/users/x_liryi/revision_eval_20261109/ipc-replication/checkpoints/codebert_seed42.pt",
+      "weights": "<workdir>/revision_eval_20261109/ipc-replication/checkpoints/codebert_seed42.pt",
       "tokenization": {
         "host": "same compute node, sequential256 sources",
         "n": 256,
@@ -84,7 +84,7 @@
     },
     "unixcoder": {
       "parameters": 125339136,
-      "weights": "/proj/berzelius-2026-145/users/x_liryi/revision_eval_20261109/ipc-replication/checkpoints/unixcoder_seed42.pt",
+      "weights": "<workdir>/revision_eval_20261109/ipc-replication/checkpoints/unixcoder_seed42.pt",
       "tokenization": {
         "host": "same compute node, sequential256 sources",
         "n": 256,

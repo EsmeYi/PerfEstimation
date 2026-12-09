@@ -34,6 +34,6 @@
     }
   },
   "checkpoint_paths": {
-    "ablation": "/proj/berzelius-2026-145/users/x_liryi/supervision_ablations_20261027/runs/alignment_only_seed42/checkpoint.pt"
+    "ablation": "<workdir>/supervision_ablations_20261027/runs/alignment_only_seed42/checkpoint.pt"
   }
 }

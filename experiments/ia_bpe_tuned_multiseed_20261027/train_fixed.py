@@ -73,7 +73,7 @@ def main():
         validation_manifest_sha256=hashlib.sha256((HPO/'validation_data/manifest.json').read_bytes()).hexdigest())
     if args.preflight:
         load_encoder_class();print('PREFLIGHT_OK '+json.dumps(config),flush=True);return
-    if not torch.cuda.is_available():raise RuntimeError('Slurm GPU allocation required')
+    if not torch.cuda.is_available():raise RuntimeError('A CUDA GPU is required')
     run=BASE/'runs'/f'{args.model}_seed{args.seed}';run.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4);random.seed(args.seed);np.random.seed(args.seed);torch.manual_seed(args.seed)
     torch.backends.cudnn.benchmark=False

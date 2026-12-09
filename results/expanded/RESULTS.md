@@ -1,6 +1,6 @@
-# Completed supplementary evaluation — 2026-11-10
+# Full-test and overlap-filtered evaluation
 
-All 21 frozen-checkpoint evaluations completed (7 conditions × 3 seeds). No optimizer updates or test-based selection. Every expanded run exactly reproduced its original 2000 predictions (maximum absolute transformed-prediction difference 0). Full test n=17,301; primary train-overlap-filtered subset n=12,600.
+All 21 frozen checkpoints (7 conditions × 3 seeds) were evaluated without further training or test-based selection. Every expanded run exactly reproduced its original 2000 predictions (maximum absolute transformed-prediction difference 0). Full test n=17,301; primary train-overlap-filtered subset n=12,600.
 
 Filter: remove test functions whose whole-source alpha-normalized C lexical token 5-gram set Jaccard is >=0.9 against any of 309,913 training functions. Additional 0.8/0.95 threshold results are in full_filtered_summary.json. This is a sensitivity analysis, not a project-disjoint split.
 
@@ -27,11 +27,11 @@ Filter: remove test functions whose whole-source alpha-normalized C lexical toke
 | unixcoder / all | +0.005020 | +0.008040 | +0.000754 |
 | unixcoder / near09 | +0.009318 | +0.013090 | +0.001663 |
 
-All three encoders improve in R² at every matched seed on both expanded scopes. The original 2000 UniXcoder result remains mixed across seeds; retain the distinction between evaluation scopes.
+All three encoders improve in R² at every matched seed on both expanded scopes. On the original 2,000 functions, the UniXcoder gain is not positive for every seed.
 
 ## Same-A100 inference efficiency
 
-FP32, 512-token padded inputs; source encoding+scalar linear readout only, excluding host tokenization and transfers. Same physical GPU, 100 repeats following 20 warmups. Historical pretrained weights used solely for architecture timing, never for new predictive comparisons.
+FP32, 512-token padded inputs; source encoding+scalar linear readout only, excluding host tokenization and transfers. Same physical GPU, 100 repeats following 20 warmups. Timing uses one IPC-only checkpoint per pretrained architecture; the weights do not affect timing.
 
 | Encoder | Mean batch 1 ms | Batch 16 functions/s | Batch 1 peak allocated MiB |
 |---|---:|---:|---:|
@@ -39,5 +39,4 @@ FP32, 512-token padded inputs; source encoding+scalar linear readout only, exclu
 | codebert | 8.983 | 167.6 | 500.4 |
 | unixcoder | 8.919 | 167.7 | 505.2 |
 
-Spearman and IPC MAE are available for every condition and filter in full_filtered_summary.json and full_filtered_per_seed.csv. Original 2000 metrics are preserved separately.
-Predictive labels remain static llvm-mca IPC, not measured hardware runtime.
+Spearman and IPC MAE are available for every condition and filter in full_filtered_summary.json and full_filtered_per_seed.csv. Metrics on the original 2,000 functions are in original2000_filtered_summary.json. Labels are static llvm-mca IPC, not measured runtime.

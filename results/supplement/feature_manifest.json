@@ -1,5 +1,5 @@
 {
-  "raw": "/proj/berzelius-2026-145/users/x_liryi/pretrained_ipc_20261027/raw",
+  "raw": "<workdir>/pretrained_ipc_20261027/raw",
   "feature_names": [
     "src_lines",
     "src_chars",

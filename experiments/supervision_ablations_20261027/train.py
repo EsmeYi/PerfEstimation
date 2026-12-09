@@ -74,7 +74,7 @@ def main():
     config.update(active_ipc_weight=config['effective_lambda'] if args.model=='source_only' else 0.,active_alignment_weight=1. if args.model=='alignment_only' else 0.)
     if args.preflight:
         load_encoder_class();print('PREFLIGHT_OK '+json.dumps(config),flush=True);return
-    if not torch.cuda.is_available():raise RuntimeError('Slurm GPU allocation required')
+    if not torch.cuda.is_available():raise RuntimeError('A CUDA GPU is required')
     run=BASE/'runs'/f'{args.model}_seed{args.seed}';run.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4);random.seed(args.seed);np.random.seed(args.seed);torch.manual_seed(args.seed)
     torch.backends.cudnn.benchmark=False

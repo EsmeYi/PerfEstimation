@@ -50,7 +50,7 @@
     }
   },
   "checkpoint_paths": {
-    "tuned": "/proj/berzelius-2026-145/users/x_liryi/ia_bpe_tuned_multiseed_20261027/runs/IA_seed44/checkpoint.pt",
-    "default": "/proj/berzelius-2026-145/users/x_liryi/ia_fixed_joint_ablation_20261026/ia_fixed_joint_seed44/checkpoint.pt"
+    "tuned": "<workdir>/ia_bpe_tuned_multiseed_20261027/runs/IA_seed44/checkpoint.pt",
+    "default": "<workdir>/ia_fixed_joint_ablation_20261026/ia_fixed_joint_seed44/checkpoint.pt"
   }
 }

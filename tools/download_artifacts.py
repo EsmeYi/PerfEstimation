@@ -1,4 +1,4 @@
-"""Download optional public Release assets, check SHA256, and install safely."""
+"""Download Release assets, check their SHA-256 hashes, and unpack them."""
 from pathlib import Path
 import argparse,gzip,hashlib,json,shutil,tarfile,time,urllib.request
 P=Path(__file__).resolve().parents[1]

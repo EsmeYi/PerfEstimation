@@ -10,5 +10,5 @@
   "source_parameters": 125339136,
   "source_dimensions": 768,
   "train_only_alignment_dimensions": 128,
-  "protocol_sha256": "d2b88d891483b6a4ae18aaf6e52508ca6036a0ed6df7a12f95cc8add17879467"
+  "protocol_sha256": "38f3eaa874156c38bed916ff500d945973d6a15dade5e667d85a725522076ec5"
 }

@@ -1,4 +1,4 @@
-"""All test functions and all three seeds; common transformed axes and count scale."""
+"""Plot predicted vs. analyzed IPC for the supervision ablations (Fig. 3)."""
 import os
 os.environ.setdefault('MPLCONFIGDIR',str(__import__('pathlib').Path(__file__).resolve().parents[1]/'generated/.mpl-cache'))
 from pathlib import Path

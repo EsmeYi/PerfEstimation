@@ -1,4 +1,4 @@
-"""Dispatch the versioned implementations; never overwrite archived reference results."""
+"""Run the training script of an experiment, followed by its evaluation."""
 import argparse,json,os,subprocess,sys
 from pathlib import Path
 P=Path(__file__).resolve().parents[1];E=P/'experiments'

@@ -1,4 +1,4 @@
-"""Cache transparent features and original IA tokens; never use measured target-derived fields."""
+"""Compute the hand-crafted source and assembly features used by the feature baselines."""
 import csv,hashlib,importlib.util,json,re,sys,time
 from pathlib import Path
 import numpy as np
