@@ -1,6 +1,6 @@
 # Data and model availability
 
-Downloadable assets, their compressed sizes, and their compressed/uncompressed SHA-256 hashes are in [`artifacts/manifest.json`](../artifacts/manifest.json). The downloader verifies bytes before installing them. Large files are Release assets, not Git objects.
+Downloadable assets, their compressed sizes, and their compressed/uncompressed SHA-256 hashes are in [`artifacts/manifest.json`](../artifacts/manifest.json). The downloader verifies bytes before installing them. Large files are hosted on Figshare (DOI [10.6084/m9.figshare.35263645](https://doi.org/10.6084/m9.figshare.35263645)), not in Git.
 
 | Artifact | Available evidence | Weight availability |
 |---|---|---|

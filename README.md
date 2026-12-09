@@ -32,7 +32,7 @@ The filtered subset removes test functions whose normalized token 5-gram Jaccard
 
 ## Evaluate a released model
 
-Checkpoints and the corpus are [Release assets](https://github.com/EsmeYi/PerfEstimation/releases/tag/v2026.11.10), verified against [`artifacts/manifest.json`](artifacts/manifest.json).
+Checkpoints and the corpus are on [Figshare](https://doi.org/10.6084/m9.figshare.35263645) (6 GB); the download script checks them against [`artifacts/manifest.json`](artifacts/manifest.json).
 
 ```bash
 python3 tools/download_artifacts.py --group data

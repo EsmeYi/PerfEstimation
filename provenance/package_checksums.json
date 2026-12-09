@@ -8,16 +8,16 @@
     "sha256": "728c267cf1d7aa3a70ff1f94e2be43273eb28174643911e1db64c3a5df928c3a"
   },
   "README.md": {
-    "bytes": 2975,
-    "sha256": "80cb04ce80731bab23be561aa8d06a7cd53153ea29a978b29448157d92ac6f40"
+    "bytes": 2981,
+    "sha256": "b046bd7d28c7c31d181b2fdc25988512f903c50f0bf4ce69f58298108d126a95"
   },
   "artifacts/SHA256SUMS": {
     "bytes": 2254,
     "sha256": "1605ec509f1fb05c7a9a42e3ee57d36aa6a295453410f3f02ced1c1bd51612fa"
   },
   "artifacts/manifest.json": {
-    "bytes": 12643,
-    "sha256": "351ef232b29e3f025c9bd02cce5cf26bc0d903463b1f33aab34123fe33cd2b1f"
+    "bytes": 14220,
+    "sha256": "8c251d2d9adab048ee112c407ab58274a0bc72cd6d361dda18361ff366cc3d70"
   },
   "checkpoints/.gitkeep": {
     "bytes": 0,
@@ -112,8 +112,8 @@
     "sha256": "6bd3d647788a7cf1e02562776b3936687e2917ea45a5d400ed7cd5f0fee84c09"
   },
   "docs/ARTIFACTS.md": {
-    "bytes": 1654,
-    "sha256": "4aca71d0ef1b6f19fd568dfd35223f66da93f59bb68453a1c128baf3cd69e5be"
+    "bytes": 1736,
+    "sha256": "d2e5abba095ee12afc3be9f07730afa6271fa7fa44e1b01dc657b29193cff782"
   },
   "docs/DATA_AND_LICENSING.md": {
     "bytes": 1198,
@@ -1300,8 +1300,8 @@
     "sha256": "a984fb81fad28ff514a8d2424caaabe531f8fffdcb1379103c83cdaae52df9af"
   },
   "tools/download_artifacts.py": {
-    "bytes": 3334,
-    "sha256": "a07f422981c70d9c49109b463076547982a96f2585862bf7de7b66562681a897"
+    "bytes": 3358,
+    "sha256": "ad59061165423d2dbcbc32271716cf874ff08c9faeec470306c5c3d8512cb541"
   },
   "tools/evaluate.py": {
     "bytes": 6615,

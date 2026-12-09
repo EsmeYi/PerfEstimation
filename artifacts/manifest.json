@@ -1,7 +1,7 @@
 {
   "snapshot": "2026-11-10",
-  "release_tag": "v2026.11.10",
-  "base_url": "https://github.com/EsmeYi/PerfEstimation/releases/download/v2026.11.10",
+  "doi": "10.6084/m9.figshare.35263645",
+  "base_url": "https://ndownloader.figshare.com/files",
   "assets": [
     {
       "group": "compact",
@@ -13,7 +13,8 @@
       "path": "checkpoints/IA_seed42.pt",
       "bytes": 43663802,
       "sha256": "e183c2ec1238b619db26ca14764b986d4d5e23d75a576c3bdac09635e3052c66",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401074"
     },
     {
       "group": "compact",
@@ -25,7 +26,8 @@
       "path": "checkpoints/IA_seed43.pt",
       "bytes": 43663802,
       "sha256": "cc3ca35efe49078113871322fdb715693d2de38b9b653348e5e9cb73cdc16e1c",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401056"
     },
     {
       "group": "compact",
@@ -37,7 +39,8 @@
       "path": "checkpoints/IA_seed44.pt",
       "bytes": 43663802,
       "sha256": "7b226be6f9d580be65d3ed934c070f68bc9959420e0d69282c874dd01b8a50ff",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401083"
     },
     {
       "group": "compact",
@@ -49,7 +52,8 @@
       "path": "checkpoints/BPE_seed42.pt",
       "bytes": 60181034,
       "sha256": "2abb87843db27d113f25a73dab4503a76903f14515e532a5663c6a69013b6145",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401071"
     },
     {
       "group": "compact",
@@ -61,7 +65,8 @@
       "path": "checkpoints/BPE_seed43.pt",
       "bytes": 60181034,
       "sha256": "0d9dce27b6c6ab951bcffe867a168818c79755d68b5ad324707abde593702c74",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401086"
     },
     {
       "group": "compact",
@@ -73,7 +78,8 @@
       "path": "checkpoints/BPE_seed44.pt",
       "bytes": 60181034,
       "sha256": "993836a1eb7f27f9c583a4aa8c1665fcd17e2582c7b4df57dbd5edd4ebfbb517",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401077"
     },
     {
       "group": "compact",
@@ -85,7 +91,8 @@
       "path": "checkpoints/source_only_seed42.pt",
       "bytes": 30091834,
       "sha256": "4ef6b127cfbbf3b60428fa3cc0c7b860a8d818d22586a83b48783b0f435f2ef5",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401059"
     },
     {
       "group": "compact",
@@ -97,7 +104,8 @@
       "path": "checkpoints/source_only_seed43.pt",
       "bytes": 30091834,
       "sha256": "ab00fb93f906cd5e5797870e433de7d3cd7e6d8fb8f1e153913010c83c3da101",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401065"
     },
     {
       "group": "compact",
@@ -109,7 +117,8 @@
       "path": "checkpoints/source_only_seed44.pt",
       "bytes": 30091834,
       "sha256": "1d37233042c34e4ee0a10c4da14aa64b542621449b8494281701cb5444ffc70c",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401062"
     },
     {
       "group": "compact",
@@ -121,7 +130,8 @@
       "path": "checkpoints/alignment_only_seed42.pt",
       "bytes": 43664034,
       "sha256": "f7c6088e523171752d4e407deffdcd18c809145910bf4a828ce9b30ae0c1ef15",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401068"
     },
     {
       "group": "compact",
@@ -133,7 +143,8 @@
       "path": "checkpoints/alignment_only_seed43.pt",
       "bytes": 43664034,
       "sha256": "22007e45a60fd894413a905327e0845acaa5e8dfe4accc4abd4a7934574b1870",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401080"
     },
     {
       "group": "compact",
@@ -145,14 +156,16 @@
       "path": "checkpoints/alignment_only_seed44.pt",
       "bytes": 43664034,
       "sha256": "3c4b634635e9beee94900abeaac9460c4929f22930663fe021167a34b39c4d56",
-      "resumable": false
+      "resumable": false,
+      "url": "https://ndownloader.figshare.com/files/72401053"
     },
     {
       "group": "data",
       "asset": "ipc-data.tar.gz",
       "asset_bytes": 342728857,
       "asset_sha256": "dbd0e4d5d6e31b3623746c526d9b8de3a57df647444d9d12d48e548afc7d3313",
-      "path": "data/raw"
+      "path": "data/raw",
+      "url": "https://ndownloader.figshare.com/files/72401089"
     },
     {
       "group": "pretrained",
@@ -167,7 +180,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "codebert_ipc"
+      "model": "codebert_ipc",
+      "url": "https://ndownloader.figshare.com/files/72401104"
     },
     {
       "group": "pretrained",
@@ -182,7 +196,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "codebert_ipc"
+      "model": "codebert_ipc",
+      "url": "https://ndownloader.figshare.com/files/72401095"
     },
     {
       "group": "pretrained",
@@ -197,7 +212,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "codebert_ipc"
+      "model": "codebert_ipc",
+      "url": "https://ndownloader.figshare.com/files/72401110"
     },
     {
       "group": "pretrained",
@@ -212,7 +228,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "codebert_joint"
+      "model": "codebert_joint",
+      "url": "https://ndownloader.figshare.com/files/72401128"
     },
     {
       "group": "pretrained",
@@ -227,7 +244,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "codebert_joint"
+      "model": "codebert_joint",
+      "url": "https://ndownloader.figshare.com/files/72401113"
     },
     {
       "group": "pretrained",
@@ -242,7 +260,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "codebert_joint"
+      "model": "codebert_joint",
+      "url": "https://ndownloader.figshare.com/files/72401122"
     },
     {
       "group": "pretrained",
@@ -257,7 +276,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "unixcoder_ipc"
+      "model": "unixcoder_ipc",
+      "url": "https://ndownloader.figshare.com/files/72401119"
     },
     {
       "group": "pretrained",
@@ -272,7 +292,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "unixcoder_ipc"
+      "model": "unixcoder_ipc",
+      "url": "https://ndownloader.figshare.com/files/72401125"
     },
     {
       "group": "pretrained",
@@ -287,7 +308,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "unixcoder_ipc"
+      "model": "unixcoder_ipc",
+      "url": "https://ndownloader.figshare.com/files/72401116"
     },
     {
       "group": "pretrained",
@@ -302,7 +324,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "unixcoder_joint"
+      "model": "unixcoder_joint",
+      "url": "https://ndownloader.figshare.com/files/72401098"
     },
     {
       "group": "pretrained",
@@ -317,7 +340,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "unixcoder_joint"
+      "model": "unixcoder_joint",
+      "url": "https://ndownloader.figshare.com/files/72401107"
     },
     {
       "group": "pretrained",
@@ -332,7 +356,8 @@
       "updates": 9762,
       "resumable": false,
       "precision": "unchanged float32 tensors",
-      "model": "unixcoder_joint"
+      "model": "unixcoder_joint",
+      "url": "https://ndownloader.figshare.com/files/72401101"
     }
   ],
   "pending_assets": [],

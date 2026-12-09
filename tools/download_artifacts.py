@@ -1,4 +1,4 @@
-"""Download Release assets, check their SHA-256 hashes, and unpack them."""
+"""Download the released assets, check their SHA-256 hashes, and unpack them."""
 from pathlib import Path
 import argparse,gzip,hashlib,json,shutil,tarfile,time,urllib.request
 P=Path(__file__).resolve().parents[1]
@@ -13,7 +13,7 @@ def fetch(item,base,cache):
  for attempt in range(3):
   try:
    offset=partial.stat().st_size if partial.exists() else 0
-   request=urllib.request.Request(base+'/'+item['asset'],headers={'User-Agent':'PerfEstimation-replication',**({'Range':f'bytes={offset}-'} if offset else {})})
+   request=urllib.request.Request(item.get('url') or base+'/'+item['asset'],headers={'User-Agent':'PerfEstimation-replication',**({'Range':f'bytes={offset}-'} if offset else {})})
    with urllib.request.urlopen(request,timeout=120) as response,partial.open('ab' if offset and response.status==206 else 'wb') as target:shutil.copyfileobj(response,target,1024*1024)
    if sha(partial)!=item['asset_sha256']:partial.unlink();raise ValueError('Checksum mismatch: '+item['asset'])
    partial.replace(out);return out
