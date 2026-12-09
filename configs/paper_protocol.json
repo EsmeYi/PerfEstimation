@@ -86,8 +86,7 @@
     "test_n": 2000,
     "validation_n": 2000,
     "gpu": "Arrhenius GH200",
-    "environment": "ARM Python3.13.5,PyTorch2.9.1, recorded existing Arrhenius env",
-    "preserve_historical_30min_runs": true
+    "environment": "ARM Python3.13.5,PyTorch2.9.1, recorded existing Arrhenius env"
   },
   "mixed_view": {
     "probability": 0.5,
@@ -98,15 +97,12 @@
   "assembly_only": {
     "historical_checkpoints_saved": false
   },
-  "hardware": {
-    "host": "AMD EPYC9534 Zen4",
-    "test_candidates": 2346,
-    "measured": 2137,
-    "stable": 2131,
-    "repeats": 7,
-    "spread_threshold": 0.1,
-    "scope": "user-mode invocation harness and target; synthetic inputs",
-    "model_prediction_aggregation": "mean of 3 frozen source predictions for this exploratory analysis only"
+  "label_recheck": {
+    "test_functions": 2346,
+    "reproduced": 2346,
+    "settings": "llvm-mca 18.1.8, -mcpu=skylake, 100 iterations",
+    "selection": "single function; no calls, PLT/GOT references or indirect jumps; assembles without undefined symbols; scalar or pointer parameters",
+    "script": "tools/recheck_labels.py"
   },
   "updated": "2026-11-10",
   "test_scopes": {
@@ -135,6 +131,5 @@
       "Spearman static IPC"
     ],
     "efficiency": "same A100 on Berzelius; all three encoders in one job on one physical GPU GPU; all eval float32,512token cap,batch1 latency,batch16 throughput, warmup then synchronized timed repetitions; encoder+Ridge, tokenization separately; CUDA allocated/reserved peaks; no training speed comparison"
-  },
-  "historical_30min_results": "results/historical/pretrained_30min; not used for current paper comparisons"
+  }
 }

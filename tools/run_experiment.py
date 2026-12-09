@@ -3,7 +3,7 @@ import argparse,json,os,subprocess,sys
 from pathlib import Path
 P=Path(__file__).resolve().parents[1];E=P/'experiments'
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('experiment',choices=['joint','source_only','alignment_only','asm_only','mixed_view','features','pretrained','speed','hardware_prepare','hardware_measure','hardware_predict','hardware_analyze']);ap.add_argument('--model',choices=['IA','BPE'],default='IA');ap.add_argument('--seed',type=int,choices=[42,43,44],default=42);ap.add_argument('--index',type=int,default=0);ap.add_argument('--dry-run',action='store_true');a=ap.parse_args();cmd=[]
+ ap=argparse.ArgumentParser();ap.add_argument('experiment',choices=['joint','source_only','alignment_only','asm_only','mixed_view','features','pretrained','speed','label_recheck']);ap.add_argument('--model',choices=['IA','BPE'],default='IA');ap.add_argument('--seed',type=int,choices=[42,43,44],default=42);ap.add_argument('--index',type=int,default=0);ap.add_argument('--dry-run',action='store_true');a=ap.parse_args();cmd=[]
  def add(name,*args):cmd.append([sys.executable,str(E/name),*map(str,args)])
  if a.experiment=='joint':
   if a.seed==42:
@@ -20,7 +20,7 @@ def main():
   add('pretrained_equal_steps_20261108/experiment.py','final','--index',a.index)
  elif a.experiment=='speed':cmd.append([sys.executable,str(P/'tools/benchmark_inference.py')])
  else:
-  names={'speed':'speed_robustness.py','hardware_prepare':'hw_prepare.py','hardware_measure':'run_hw.py','hardware_predict':'predict_hw.py','hardware_analyze':'hw_analyze.py'};add('ipc_validation_20261030/'+names[a.experiment])
+  cmd.append([sys.executable,str(P/'tools/recheck_labels.py')])
  if a.experiment in ['joint','source_only','alignment_only']:
   if a.experiment=='joint':
    ck=E/f'ia_bpe_validation_search_20261026/trials/trial_{7 if a.model=="IA" else 15:02d}/checkpoint.pt' if a.seed==42 else E/f'ia_bpe_tuned_multiseed_20261027/runs/{a.model}_seed{a.seed}/checkpoint.pt'

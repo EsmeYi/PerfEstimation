@@ -14,7 +14,7 @@ def digest(p):
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--raw-dir',type=Path,default=P/'data/raw');args=ap.parse_args()
- raw=C/'archive/dl4nlp_crossmodal';raw.mkdir(exist_ok=True,parents=True)
+ raw=C/'archive/crossmodal_cache';raw.mkdir(exist_ok=True,parents=True)
  for n in ['bpe_tokenizer.json','ia_tokenizer.pkl']:shutil.copy2(P/'data/tokenizers'/n,raw/n)
  for split in ['train','val','test']:
   src=args.raw_dir/f'{split}.jsonl'

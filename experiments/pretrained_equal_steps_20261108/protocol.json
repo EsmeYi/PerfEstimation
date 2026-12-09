@@ -43,6 +43,5 @@
   "test_n": 2000,
   "validation_n": 2000,
   "gpu": "Arrhenius GH200",
-  "environment": "ARM Python3.13.5,PyTorch2.9.1, recorded existing Arrhenius env",
-  "preserve_historical_30min_runs": true
+  "environment": "ARM Python3.13.5,PyTorch2.9.1, recorded existing Arrhenius env"
 }

@@ -16,10 +16,6 @@
     "change": "Resolve experiment root and tokenizer cache relative to package instead of author paths; numerical algorithm unchanged."
   },
   {
-    "file": "pretrained_ipc_30min_20261028/experiment.py",
-    "change": "Resolve experiment root and tokenizer cache relative to package instead of author paths; numerical algorithm unchanged."
-  },
-  {
     "file": "ipc_validation_20261030/speed_robustness.py",
     "change": "Resolve experiment root and tokenizer cache relative to package instead of author paths; numerical algorithm unchanged."
   },
@@ -33,14 +29,6 @@
   },
   {
     "file": "ipc_validation_20261030/aug_train.py",
-    "change": "Resolve experiment root and tokenizer cache relative to package instead of author paths; numerical algorithm unchanged."
-  },
-  {
-    "file": "ipc_validation_20261030/hw_prepare.py",
-    "change": "Resolve experiment root and tokenizer cache relative to package instead of author paths; numerical algorithm unchanged."
-  },
-  {
-    "file": "ipc_validation_20261030/hw_analyze.py",
     "change": "Resolve experiment root and tokenizer cache relative to package instead of author paths; numerical algorithm unchanged."
   },
   {
@@ -62,9 +50,5 @@
   {
     "file": "pretrained_ipc_20261027/prepare_original.py",
     "change": "Use archived native tokenizer metadata and recorded initialization commit; add offline tokenize-only option. Native sequence formatting unchanged."
-  },
-  {
-    "file": "ipc_validation_20261030/hw_analyze.py",
-    "change": "Respect LLVM_BIN environment override for analysis subprocesses."
   }
 ]

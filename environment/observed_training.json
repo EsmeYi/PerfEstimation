@@ -9,5 +9,5 @@
     "scipy": "1.17.1",
     "safetensors": "0.7.0"
   },
-  "note": "Observed from final Berzelius environment; original runs span the recorded dates, and an environment freeze was not captured at each run."
+  "note": "Observed from the A100 environment used for compact-model training and evaluation and for the reference inference timing; the pretrained study used PyTorch 2.9.1 on GH200 (requirements-training.txt). An environment freeze was not captured at each run."
 }

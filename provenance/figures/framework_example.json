@@ -3,7 +3,7 @@
   "selection": "Short self-contained integer comparison function with four assembly instructions, chosen for diagram readability.",
   "source_partition": "train",
   "record_index_zero_based": 395,
-  "source_path": "/Users/lirongy/Downloads/alvis_dl4nlp_backup/dl4nlp_crossmodal/train.jsonl",
+  "source_path": "data/raw/train.jsonl",
   "raw_record_sha256": "f790c34081c6124eacb0629c0a9bc716983a02d22bf9130f6dbd5dccededfb4e",
   "record": {
     "id": "8cc/extr_vector.c_max.c",

@@ -23,7 +23,7 @@ sys.path.insert(0, str(COMMON / 'archive/Experiment'))
 spec = importlib.util.spec_from_file_location('original_training', COMMON / 'archive/Experiment/final_train_seeded.py')
 original = importlib.util.module_from_spec(spec); spec.loader.exec_module(original)
 from prepare import BPETokenizer
-bpe = BPETokenizer(); bpe.load(COMMON / 'archive/dl4nlp_crossmodal/bpe_tokenizer.json')
+bpe = BPETokenizer(); bpe.load(COMMON / 'archive/crossmodal_cache/bpe_tokenizer.json')
 
 def r2(a, b):
     return float(1 - ((a - b) ** 2).sum() / ((a - a.mean()) ** 2).sum())

@@ -29,8 +29,8 @@ experiments/**/raw/
 experiments/**/models/
 experiments/**/data/
 experiments/**/hf/
-experiments/**/archive/dl4nlp_crossmodal/train.jsonl
-experiments/**/archive/dl4nlp_crossmodal/val.jsonl
-experiments/**/archive/dl4nlp_crossmodal/test.jsonl
+experiments/**/archive/crossmodal_cache/train.jsonl
+experiments/**/archive/crossmodal_cache/val.jsonl
+experiments/**/archive/crossmodal_cache/test.jsonl
 .env
 .env.*

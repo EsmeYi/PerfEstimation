@@ -80,7 +80,7 @@ def main():
     y_test = np.array([r['ipc'] for r in rows]); strips = [strip_preamble(r['source']) for r in rows]
     keep = np.array([s is not None for s in strips])
     from tokenizers import Tokenizer
-    tk = Tokenizer.from_file(str(COMMON / 'archive/dl4nlp_crossmodal/bpe_tokenizer.json'))
+    tk = Tokenizer.from_file(str(COMMON / 'archive/crossmodal_cache/bpe_tokenizer.json'))
     stoks = np.zeros((2000, 512), np.int64)
     for k, s in enumerate(strips):
         if s is not None:

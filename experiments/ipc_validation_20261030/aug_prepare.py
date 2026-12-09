@@ -7,7 +7,7 @@ sys.dont_write_bytecode = True
 BASE = Path(__file__).resolve().parent
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / 'pretrained_ipc_20261027/raw/train.jsonl'
-TOK = ROOT / 'source_ipc_baseline_20261025/archive/dl4nlp_crossmodal/bpe_tokenizer.json'
+TOK = ROOT / 'source_ipc_baseline_20261025/archive/crossmodal_cache/bpe_tokenizer.json'
 BOS, EOS = 2, 3
 
 def strip_preamble(src):

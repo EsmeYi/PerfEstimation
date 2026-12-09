@@ -28,14 +28,14 @@ from torch.utils.data import DataLoader, Dataset
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
-DATA_PATH   = Path("/cephyr/users/lirongy/Alvis/dl4nlp/Experiment/DataGeneration/triplets.jsonl")
-CACHE_DIR   = Path(__file__).resolve().parents[1] / "dl4nlp_crossmodal"
+DATA_PATH   = Path(os.environ.get("IPC_TRIPLETS", Path(__file__).resolve().parents[4] / "data/raw/triplets.jsonl"))
+CACHE_DIR   = Path(__file__).resolve().parents[1] / "crossmodal_cache"
 MAX_SEQ_LEN = 512
 VAL_RATIO   = 0.05
 TEST_RATIO  = 0.05
 BPE_VOCAB_SIZE = 16384
 
-# evaluation budget (keep fast for 5-min experiment loop)
+# evaluation budget
 EVAL_N       = 2000   # val samples for retrieval eval
 PROBE_TR_N   = 5000   # train samples to fit linear probe
 PROBE_VAL_N  = 2000   # val samples to score probe
