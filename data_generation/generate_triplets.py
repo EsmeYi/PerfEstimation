@@ -59,6 +59,7 @@ import tqdm
 # Defaults
 # ---------------------------------------------------------------------------
 
+
 def _default_llvm_bin() -> str:
     env = os.environ.get("LLVM_BIN")
     if env:
@@ -76,21 +77,22 @@ def _default_llvm_bin() -> str:
     return "/usr/bin"
 
 
-_DEFAULT_LLVM_BIN    = _default_llvm_bin()
-_DEFAULT_MCPU        = "skylake"
-_DEFAULT_TARGET      = ""
-_DEFAULT_OPT_LEVELS  = ["O2", "O3"]
-_COMPILE_TIMEOUT     = 30   # seconds per clang / llc call
-_MCA_TIMEOUT         = 60   # seconds; llvm-mca can be slow on large functions
+_DEFAULT_LLVM_BIN = _default_llvm_bin()
+_DEFAULT_MCPU = "skylake"
+_DEFAULT_TARGET = ""
+_DEFAULT_OPT_LEVELS = ["O2", "O3"]
+_COMPILE_TIMEOUT = 30  # seconds per clang / llc call
+_MCA_TIMEOUT = 60  # seconds; llvm-mca can be slow on large functions
 
-_RE_CYCLES      = re.compile(r"Total Cycles:\s+(\d+)")
+_RE_CYCLES = re.compile(r"Total Cycles:\s+(\d+)")
 _RE_RTHROUGHPUT = re.compile(r"Block RThroughput:\s+([\d.]+)")
-_RE_IPC         = re.compile(r"IPC:\s+([\d.]+)")
+_RE_IPC = re.compile(r"IPC:\s+([\d.]+)")
 
 
 # ---------------------------------------------------------------------------
 # Per-file worker  (top-level + picklable for ProcessPoolExecutor)
 # ---------------------------------------------------------------------------
+
 
 def _process_file(
     args: tuple[Path, Path, str, str, str, str, str, list[str]],
@@ -111,14 +113,14 @@ def _process_file(
     except OSError:
         return None
 
-    rel_id     = str(c_path.relative_to(bench_root))
-    primary    = opt_levels[0]   # drives ASM generation and llvm-mca
+    rel_id = str(c_path.relative_to(bench_root))
+    primary = opt_levels[0]  # drives ASM generation and llvm-mca
 
     with tempfile.TemporaryDirectory() as tmp:
 
         # ---- Step 1: C → LLVM IR at each requested opt level ---------------
         ir_variants: dict[str, str] = {}
-        primary_ll  = os.path.join(tmp, f"func_{primary}.ll")
+        primary_ll = os.path.join(tmp, f"func_{primary}.ll")
 
         for opt in opt_levels:
             ll = os.path.join(tmp, f"func_{opt}.ll")
@@ -168,18 +170,18 @@ def _process_file(
             return None
 
         m_cycles = _RE_CYCLES.search(mca_out)
-        m_rt     = _RE_RTHROUGHPUT.search(mca_out)
-        m_ipc    = _RE_IPC.search(mca_out)
+        m_rt = _RE_RTHROUGHPUT.search(mca_out)
+        m_ipc = _RE_IPC.search(mca_out)
         if not m_cycles or not m_rt:
             return None
 
     result: dict = {
-        "id":                rel_id,
-        "source":            source,
-        "asm":               asm,
-        "total_cycles":      int(m_cycles.group(1)),
+        "id": rel_id,
+        "source": source,
+        "asm": asm,
+        "total_cycles": int(m_cycles.group(1)),
         "block_rthroughput": float(m_rt.group(1)),
-        "ipc":               float(m_ipc.group(1)) if m_ipc else None,
+        "ipc": float(m_ipc.group(1)) if m_ipc else None,
     }
     for opt, ir_text in ir_variants.items():
         result[f"ir_{opt}"] = ir_text
@@ -189,6 +191,7 @@ def _process_file(
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _load_seen_ids(output_path: Path) -> set[str]:
     seen: set[str] = set()
@@ -219,51 +222,66 @@ def _check_tools(*paths: str, log: logging.Logger) -> bool:
 # Main
 # ---------------------------------------------------------------------------
 
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Generate (S, IR variants, A, hw_metrics) triplets from AnghaBench.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument(
-        "--bench", type=Path,
+        "--bench",
+        type=Path,
         default=Path(__file__).parent / "AnghaBench",
         help="AnghaBench root directory",
     )
     parser.add_argument(
-        "--output", type=Path,
+        "--output",
+        type=Path,
         default=Path(__file__).parent / "triplets.jsonl",
         help="Output JSONL file",
     )
     parser.add_argument(
-        "--workers", type=int,
+        "--workers",
+        type=int,
         default=os.cpu_count() or 4,
         help="Parallel worker processes (default: all logical CPUs)",
     )
     parser.add_argument(
-        "--limit", type=int, default=None,
+        "--limit",
+        type=int,
+        default=None,
         help="Cap input to N files (smoke-test mode)",
     )
     parser.add_argument(
-        "--llvm-bin", type=str, default=_DEFAULT_LLVM_BIN,
+        "--llvm-bin",
+        type=str,
+        default=_DEFAULT_LLVM_BIN,
         help="Directory containing clang / llc / llvm-mca",
     )
     parser.add_argument(
-        "--target", type=str, default=_DEFAULT_TARGET,
+        "--target",
+        type=str,
+        default=_DEFAULT_TARGET,
         help="clang --target triple (empty = native)",
     )
     parser.add_argument(
-        "--mcpu", type=str, default=_DEFAULT_MCPU,
+        "--mcpu",
+        type=str,
+        default=_DEFAULT_MCPU,
         help="CPU model for both llc -mcpu and llvm-mca -mcpu (must match). "
-             "Common values: skylake, haswell, znver3, znver4, cascadelake.",
+        "Common values: skylake, haswell, znver3, znver4, cascadelake.",
     )
     parser.add_argument(
-        "--opt-levels", nargs="+", default=_DEFAULT_OPT_LEVELS,
+        "--opt-levels",
+        nargs="+",
+        default=_DEFAULT_OPT_LEVELS,
         metavar="LEVEL",
         help="Optimization levels for IR generation (e.g. O2 O3). "
-             "The first level is used for ASM + llvm-mca.",
+        "The first level is used for ASM + llvm-mca.",
     )
     parser.add_argument(
-        "--resume", action="store_true",
+        "--resume",
+        action="store_true",
         help="Append to output and skip files already present in it",
     )
     args = parser.parse_args()
@@ -271,10 +289,9 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     log = logging.getLogger(__name__)
 
-
     clang_bin = os.path.join(args.llvm_bin, "clang")
-    llc_bin   = os.path.join(args.llvm_bin, "llc")
-    mca_bin   = os.path.join(args.llvm_bin, "llvm-mca")
+    llc_bin = os.path.join(args.llvm_bin, "llc")
+    mca_bin = os.path.join(args.llvm_bin, "llvm-mca")
 
     if not _check_tools(clang_bin, llc_bin, mca_bin, log=log):
         raise SystemExit(1)
@@ -291,7 +308,7 @@ def main() -> None:
         raise SystemExit(1)
 
     if args.resume:
-        seen   = _load_seen_ids(args.output)
+        seen = _load_seen_ids(args.output)
         before = len(c_files)
         c_files = [p for p in c_files if str(p.relative_to(args.bench)) not in seen]
         log.info("Resume: skipping %d already-processed files", before - len(c_files))
@@ -311,9 +328,11 @@ def main() -> None:
     ]
 
     n_ok = n_fail = 0
-    with open(args.output, write_mode) as out_f, \
-         ProcessPoolExecutor(max_workers=args.workers) as pool, \
-         tqdm.tqdm(total=total, unit="file", dynamic_ncols=True) as pbar:
+    with (
+        open(args.output, write_mode) as out_f,
+        ProcessPoolExecutor(max_workers=args.workers) as pool,
+        tqdm.tqdm(total=total, unit="file", dynamic_ncols=True) as pbar,
+    ):
         futures = {pool.submit(_process_file, a): a[0] for a in worker_args}
         for fut in as_completed(futures):
             pbar.update(1)
@@ -326,8 +345,13 @@ def main() -> None:
             pbar.set_postfix(ok=n_ok, fail=n_fail, refresh=False)
 
     yield_rate = 100.0 * n_ok / total if total else 0.0
-    log.info("Done.  %d triplets written  (%.1f%% yield, %d failures)  →  %s",
-             n_ok, yield_rate, n_fail, args.output)
+    log.info(
+        "Done.  %d triplets written  (%.1f%% yield, %d failures)  →  %s",
+        n_ok,
+        yield_rate,
+        n_fail,
+        args.output,
+    )
 
 
 if __name__ == "__main__":

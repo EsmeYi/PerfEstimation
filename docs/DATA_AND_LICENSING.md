@@ -1,9 +1,9 @@
-# Data lineage and attribution
+# Data and licenses
 
-The raw corpus contains AnghaBench-derived C functions, compiled assembly and recorded static IPC labels. The original partitions contain 309,913 training, 17,150 validation, and 17,301 test functions. The paper's numerical target is the LLVM-MCA 18.1.8 Skylake analysis result with 100 iterations. Raw-file sizes and cache provenance are retained, and `data_generation/` contains the script that built the corpus.
+The corpus contains C functions from AnghaBench (Da Silva et al., CGO 2021), their compiled x86-64 assembly, and static IPC labels from `llvm-mca` 18.1.8 (Skylake, 100 iterations). It has 309,913 training, 17,150 validation, and 17,301 test functions. `data_generation/` contains the script that built it.
 
-AnghaBench is described by Da Silva et al., *AnghaBench: A Suite with One Million Compilable C Benchmarks for Code-Size Reduction*, CGO 2021. Source functions originate in multiple upstream projects. This package does not replace their authorship or licensing terms, and no new license is assigned to third-party code or data.
+The C functions come from many open-source projects and keep their original licenses.
 
-CodeBERT and UniXcoder are upstream Microsoft pretrained models. Their original initialization commits, tokenizer metadata and configs are retained under `provenance/pretrained_initialization/` and `data/pretrained_metadata/`. Upstream model terms continue to apply. The downloader obtains initializations only through the explicit preparation command.
+CodeBERT and UniXcoder are Microsoft models under their own terms. Their configs and tokenizers are in `data/pretrained_metadata/`.
 
-A license for the code in this repository has not been chosen yet.
+No license has been chosen yet for the code in this repository.

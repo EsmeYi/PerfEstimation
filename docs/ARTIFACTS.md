@@ -1,17 +1,17 @@
-# Data and model availability
+# Data and models
 
-Downloadable assets and their compressed and uncompressed sizes are listed in [`artifacts/manifest.json`](../artifacts/manifest.json). Large files are hosted on Figshare (DOI [10.6084/m9.figshare.35263645](https://doi.org/10.6084/m9.figshare.35263645)), not in Git.
+Large files are on Figshare ([10.6084/m9.figshare.35263645](https://doi.org/10.6084/m9.figshare.35263645)). [`artifacts/manifest.json`](../artifacts/manifest.json) lists each file and its size.
 
-| Artifact | Available evidence | Weight availability |
-|---|---|---|
-| Raw train/validation/test corpus | Complete JSONL split archive | `ipc-data.tar.gz` |
-| Compact IA joint, BPE joint, IPC-only, alignment-only | Three-seed reference metrics and predictions | 12 evaluation-only checkpoints |
-| Final CodeBERT IPC-only/joint, UniXcoder IPC-only/joint | All 12 final original-sample runs and full-test predictions; coefficients and selected configs | 12 final 9,762-update evaluation checkpoints (added 2026-11-15) |
-| Assembly-only reference | Three-seed predictions and metrics | Checkpoints not retained; training recipe supplied |
-| Mixed-view training | Three-seed metrics | Checkpoints and per-function outputs not retained; retraining recipe supplied |
+| What | Download |
+|---|---|
+| Corpus (train, validation, and test JSONL) | `ipc-data.tar.gz` |
+| Compact models: IA joint, BPE joint, IPC-only, alignment-only (3 seeds each) | 12 checkpoints |
+| CodeBERT and UniXcoder, IPC-only and joint (3 seeds each) | 12 checkpoints |
+| Assembly-only reference | Not kept. Predictions and metrics are in `results/supplement/asm_only/`. |
+| Mixed-view models | Not kept. Metrics are in `results/supplement/aug_runs/`. |
 
-The public pretrained initializations remain available from their original providers and are pinned by commit in this package. They are separate from task-adapted final weights. All final compact and pretrained comparison checkpoints are downloadable; the complete training code and data also support fresh retraining.
+The checkpoints are for evaluation only. They do not include optimizer or random-number state.
 
-Released checkpoints omit optimizer state, sampler position, and RNG state, so they cannot be used to resume training.
+All predictions and Ridge readouts are in Git, so you do not need the checkpoints to recompute the reported numbers.
 
-All reported full-test predictions and fixed Ridge readouts are tracked in Git, so verifying the reported metrics does not require downloading model weights.
+CodeBERT and UniXcoder start from the public Microsoft checkpoints. `provenance/pretrained_initialization/` records the exact versions.

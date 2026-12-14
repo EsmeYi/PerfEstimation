@@ -33,21 +33,21 @@ from prepare import (
 
 # ── Hyperparameters (identical to final_train.py) ────────────────────────────
 
-TOKENIZER     = "ia"
-EMBED_DIM     = 256
-PROJ_DIM      = 128
-NUM_LAYERS    = 4
-NUM_HEADS     = 4
-MLP_RATIO     = 4
-DROPOUT       = 0.1
-BATCH_SIZE    = 256
+TOKENIZER = "ia"
+EMBED_DIM = 256
+PROJ_DIM = 128
+NUM_LAYERS = 4
+NUM_HEADS = 4
+MLP_RATIO = 4
+DROPOUT = 0.1
+BATCH_SIZE = 256
 LEARNING_RATE = 1e-3
-WEIGHT_DECAY  = 0.01
-TEMPERATURE   = 0.05
-WARMUP_STEPS  = 200
-LAMBDA_HW     = 0.15
+WEIGHT_DECAY = 0.01
+TEMPERATURE = 0.05
+WARMUP_STEPS = 200
+LAMBDA_HW = 0.15
 TRAIN_SECONDS = 3600
-AMP           = True
+AMP = True
 
 
 def set_seed(seed: int):
@@ -64,26 +64,30 @@ class Encoder(nn.Module):
         super().__init__()
         self.tok_emb = nn.Embedding(vocab_size, EMBED_DIM, padding_idx=0)
         self.pos_emb = nn.Embedding(MAX_SEQ_LEN, EMBED_DIM)
-        self.drop    = nn.Dropout(DROPOUT)
+        self.drop = nn.Dropout(DROPOUT)
         layer = nn.TransformerEncoderLayer(
-            d_model=EMBED_DIM, nhead=NUM_HEADS,
+            d_model=EMBED_DIM,
+            nhead=NUM_HEADS,
             dim_feedforward=EMBED_DIM * MLP_RATIO,
-            dropout=DROPOUT, batch_first=True, norm_first=True,
+            dropout=DROPOUT,
+            batch_first=True,
+            norm_first=True,
         )
-        self.transformer = nn.TransformerEncoder(layer, num_layers=NUM_LAYERS,
-                                                  enable_nested_tensor=False)
+        self.transformer = nn.TransformerEncoder(
+            layer, num_layers=NUM_LAYERS, enable_nested_tensor=False
+        )
         self.norm = nn.LayerNorm(EMBED_DIM)
         self.proj = nn.Linear(EMBED_DIM, PROJ_DIM, bias=False)
 
     def forward(self, ids: torch.Tensor) -> torch.Tensor:
         B, L = ids.shape
-        pos    = torch.arange(L, device=ids.device).unsqueeze(0)
-        x      = self.drop(self.tok_emb(ids) + self.pos_emb(pos))
-        mask   = (ids == 0)
-        x      = self.transformer(x, src_key_padding_mask=mask)
+        pos = torch.arange(L, device=ids.device).unsqueeze(0)
+        x = self.drop(self.tok_emb(ids) + self.pos_emb(pos))
+        mask = ids == 0
+        x = self.transformer(x, src_key_padding_mask=mask)
         mask_f = (~mask).unsqueeze(-1).float()
-        x      = (x * mask_f).sum(dim=1) / mask_f.sum(dim=1).clamp(min=1)
-        x      = self.norm(x)
+        x = (x * mask_f).sum(dim=1) / mask_f.sum(dim=1).clamp(min=1)
+        x = self.norm(x)
         return self.proj(x)
 
 
@@ -138,27 +142,29 @@ def main():
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
 
-    scaler  = torch.cuda.amp.GradScaler(enabled=AMP and device.type == "cuda")
-    amp_ctx = torch.cuda.amp.autocast(
-        enabled=AMP and device.type == "cuda", dtype=torch.bfloat16
-    )
+    scaler = torch.cuda.amp.GradScaler(enabled=AMP and device.type == "cuda")
+    amp_ctx = torch.cuda.amp.autocast(enabled=AMP and device.type == "cuda", dtype=torch.bfloat16)
 
-    src_enc.train(); asm_enc.train(); hw_head.train()
+    src_enc.train()
+    asm_enc.train()
+    hw_head.train()
 
-    step = 0; total_loss = 0.0; t_start = None
+    step = 0
+    total_loss = 0.0
+    t_start = None
 
     print(f"Training {num_params_M:.1f}M params for {TRAIN_SECONDS}s ...")
     for batch in infinite(train_loader):
         src_ids = batch["src_ids"].to(device)
         asm_ids = batch["asm_ids"].to(device)
-        ipc     = batch["ipc"].float().to(device)
+        ipc = batch["ipc"].float().to(device)
 
         with amp_ctx:
             src_emb = src_enc(src_ids)
             asm_emb = asm_enc(asm_ids)
-            loss    = infonce(src_emb, asm_emb)
+            loss = infonce(src_emb, asm_emb)
             hw_loss = F.mse_loss(hw_head(src_emb).squeeze(-1), ipc)
-            loss    = loss + LAMBDA_HW * hw_loss
+            loss = loss + LAMBDA_HW * hw_loss
 
         optimizer.zero_grad()
         scaler.scale(loss).backward()
@@ -183,22 +189,27 @@ def main():
     training_seconds = time.time() - t_start
 
     ckpt_path = Path(__file__).parent / f"final_model_seed{args.seed}.pt"
-    torch.save({"src_enc": src_enc.state_dict(),
-                "asm_enc": asm_enc.state_dict(),
-                "hw_head": hw_head.state_dict()}, ckpt_path)
+    torch.save(
+        {
+            "src_enc": src_enc.state_dict(),
+            "asm_enc": asm_enc.state_dict(),
+            "hw_head": hw_head.state_dict(),
+        },
+        ckpt_path,
+    )
 
     print("Evaluating on test set ...")
-    test_ret   = evaluate_retrieval(src_enc, asm_enc, test_loader, device)
+    test_ret = evaluate_retrieval(src_enc, asm_enc, test_loader, device)
     test_probe = evaluate_probe(src_enc, train_loader, test_loader, device)
 
     results = {
-        "seed":          args.seed,
-        "recall@1":      test_ret["recall@1"],
-        "recall@5":      test_ret["recall@5"],
-        "recall@10":     test_ret["recall@10"],
-        "probe_r2":      test_probe["probe_r2_ipc"],
+        "seed": args.seed,
+        "recall@1": test_ret["recall@1"],
+        "recall@5": test_ret["recall@5"],
+        "recall@10": test_ret["recall@10"],
+        "probe_r2": test_probe["probe_r2_ipc"],
         "train_seconds": training_seconds,
-        "num_steps":     step,
+        "num_steps": step,
     }
 
     out_path = Path(__file__).parent / f"results_seed{args.seed}.json"

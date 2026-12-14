@@ -1,31 +1,31 @@
 {
   "sources": [
     {
-      "path": "<workdir>/supervision_ablations_20261027/runs/source_only_seed42/ablation_test_predictions.csv"
+      "path": "<workdir>/supervision_ablations/runs/source_only_seed42/ablation_test_predictions.csv"
     },
     {
-      "path": "<workdir>/supervision_ablations_20261027/runs/source_only_seed43/ablation_test_predictions.csv"
+      "path": "<workdir>/supervision_ablations/runs/source_only_seed43/ablation_test_predictions.csv"
     },
     {
-      "path": "<workdir>/supervision_ablations_20261027/runs/source_only_seed44/ablation_test_predictions.csv"
+      "path": "<workdir>/supervision_ablations/runs/source_only_seed44/ablation_test_predictions.csv"
     },
     {
-      "path": "<workdir>/supervision_ablations_20261027/runs/alignment_only_seed42/ablation_test_predictions.csv"
+      "path": "<workdir>/supervision_ablations/runs/alignment_only_seed42/ablation_test_predictions.csv"
     },
     {
-      "path": "<workdir>/supervision_ablations_20261027/runs/alignment_only_seed43/ablation_test_predictions.csv"
+      "path": "<workdir>/supervision_ablations/runs/alignment_only_seed43/ablation_test_predictions.csv"
     },
     {
-      "path": "<workdir>/supervision_ablations_20261027/runs/alignment_only_seed44/ablation_test_predictions.csv"
+      "path": "<workdir>/supervision_ablations/runs/alignment_only_seed44/ablation_test_predictions.csv"
     },
     {
-      "path": "<workdir>/ia_bpe_tuned_multiseed_20261027/runs/IA_seed42/tuned_test_predictions.csv"
+      "path": "<workdir>/ia_bpe_tuned_multiseed/runs/IA_seed42/tuned_test_predictions.csv"
     },
     {
-      "path": "<workdir>/ia_bpe_tuned_multiseed_20261027/runs/IA_seed43/tuned_test_predictions.csv"
+      "path": "<workdir>/ia_bpe_tuned_multiseed/runs/IA_seed43/tuned_test_predictions.csv"
     },
     {
-      "path": "<workdir>/ia_bpe_tuned_multiseed_20261027/runs/IA_seed44/tuned_test_predictions.csv"
+      "path": "<workdir>/ia_bpe_tuned_multiseed/runs/IA_seed44/tuned_test_predictions.csv"
     }
   ],
   "models": [

@@ -1,23 +1,23 @@
-# Reproduction guide
+# Reproducing the results
 
-Run commands at the repository root. New outputs go under ignored `generated/` or experiment run directories; reference `results/` remain unchanged.
+Run all commands from the repository root. New files go to `generated/`.
 
-## 1. Offline result reconstruction
+## 1. Recompute the reported numbers (no GPU)
 
 ```bash
 python3 tools/reproduce_results.py
 ```
 
-This is the fastest replication route: only Python's standard library is used. The script recomputes 53 prediction files, checks shared original/full-test IDs and labels, recomputes all three overlap-filter thresholds, and verifies the archived expanded aggregates to 1e-9. The mixed-view table is reaggregated from historical per-seed metrics because those runs did not save per-example predictions.
+This needs only the Python standard library. It recomputes the metrics from the 53 saved prediction files and compares them with the stored results. Mixed-view results come from saved per-seed metrics, because those runs did not save per-function predictions.
 
-To regenerate the supervision-ablation prediction figure:
+To redraw the supervision figure:
 
 ```bash
 python -m pip install -r environment/requirements-figures.txt
 python tools/plot_ablation_predictions.py
 ```
 
-## 2. Data, checkpoints, and dependencies
+## 2. Download data and models
 
 ```bash
 python3 tools/download_artifacts.py --list
@@ -25,9 +25,9 @@ python3 tools/download_artifacts.py --group data
 python3 tools/download_artifacts.py --group compact
 ```
 
-The corpus creates `data/raw/{train,val,test}.jsonl`, approximately 3 GB in total. Model archives preserve the saved tensor precision and omit optimizer/RNG state; they are for evaluation, not training resume. [ARTIFACTS.md](ARTIFACTS.md) records checkpoint coverage.
+The corpus unpacks to `data/raw/{train,val,test}.jsonl` (about 3 GB). The checkpoints are for evaluation only. See [ARTIFACTS.md](ARTIFACTS.md).
 
-For CUDA training/evaluation, install a matching PyTorch build and the versions in `environment/requirements-training.txt`. The compact models were trained and evaluated with PyTorch 2.5.1 on A100 GPUs, and the reference timing run used the same A100 environment. The final pretrained study used Python 3.13.5 and PyTorch 2.9.1/CUDA 12.9 on GH200 GPUs. Exact observed records are in `environment/`; the current dependency file targets the final trainer. GPU/software versions can change floating-point results and timing.
+For GPU work, install PyTorch for your CUDA version, then:
 
 ```bash
 python3 -m venv .venv
@@ -36,9 +36,11 @@ python -m pip install -r environment/requirements-training.txt
 python tools/smoke_check.py
 ```
 
-Raw JSONL already contains source, assembly, and IPC. Cache preparation does not compile functions or regenerate analyzer labels; Section 6 describes how to recheck the stored labels with `llvm-mca`.
+We trained the compact models with PyTorch 2.5.1 on A100 GPUs, and the pretrained models with Python 3.13.5, PyTorch 2.9.1, and CUDA 12.9 on GH200 GPUs. `environment/` lists the exact package versions. Other versions may give slightly different numbers.
 
-## 3. Frozen-model evaluation
+The raw files already contain source, assembly, and IPC, so nothing is compiled in these steps.
+
+## 3. Evaluate a trained model
 
 ```bash
 python tools/evaluate.py --model compact_ia_joint --seed 42 --scope original
@@ -46,20 +48,20 @@ python tools/evaluate.py --model compact_ia_joint --seed 42 --scope full
 python tools/evaluate.py --model compact_ia_joint --seed 42 --scope filtered
 ```
 
-`--scope original` evaluates the original first 2,000 test functions, `full` all 17,301, and `filtered` the fixed 12,600-function overlap-filtered subset. All use the same archived Ridge coefficients. Source tokenization is cached under `generated/full_cache/` with raw-file and tokenizer fingerprints. Use `--output` to retain multiple evaluations, `--device cpu` for CPU inference, or `--limit 2` for a short forward check.
+`--scope original` uses the first 2,000 test functions, `full` uses all 17,301, and `filtered` uses the 12,600 functions left after overlap filtering. All three use the saved Ridge readout. Tokenized inputs are cached in `generated/full_cache/`. Add `--device cpu` to run on CPU, or `--limit 2` for a quick test.
 
-Models accepted by this evaluator are `compact_ipc`, `compact_bpe_joint`, `compact_ia_joint`, `codebert_ipc`, `codebert_joint`, `unixcoder_ipc`, and `unixcoder_joint`. All final pretrained checkpoints are now available: use, for example, `python3 tools/download_artifacts.py --model unixcoder_joint --seed 42`.
+Available models: `compact_ipc`, `compact_bpe_joint`, `compact_ia_joint`, `codebert_ipc`, `codebert_joint`, `unixcoder_ipc`, and `unixcoder_joint`. Download one with, for example, `python3 tools/download_artifacts.py --model unixcoder_joint --seed 42`.
 
-The older `tools/evaluate_compact.py` additionally supports the archived alignment-only encoder and assembly branch. It requires rebuilt training caches and refits the original 5,000-function Ridge:
+`tools/evaluate_compact.py` also handles the alignment-only model. It needs the training caches:
 
 ```bash
 python tools/build_caches.py
 python tools/evaluate_compact.py --checkpoint checkpoints/alignment_only_seed42.pt --device cuda
 ```
 
-## 4. Retrain compact models and reference models
+## 4. Retrain the compact models
 
-Use a fresh working copy without installed evaluation-only checkpoint links. First rebuild the original runtime arrays:
+Use a fresh copy of the repository, without linked checkpoints.
 
 ```bash
 python tools/build_caches.py
@@ -73,67 +75,59 @@ python tools/run_experiment.py mixed_view --seed 42
 python tools/run_experiment.py features
 ```
 
-Repeat seeded commands for 43/44. IA/BPE use their frozen selected target and weight. The seed 42 joint recipe uses the selected full-stage implementation; a fresh package trains from initialization, whereas the original screening run continued from its saved 2,000-step checkpoint. The shared step-based schedule and sampled data order are specified; no historical screening resume state is distributed.
+Repeat with seeds 43 and 44. IA and BPE use the target and loss weight selected on validation data. Mixed-view training replaces each source with its declaration-stripped version with probability 0.5.
 
-Mixed-view training uses replacement probability 0.5 and preserves the original implementation labels. Mixed-view and assembly-only evaluation weights from the reported runs were not retained. Their archived metrics/predictions are available as described in ARTIFACTS.md; the supplied training implementations now save final weights, and mixed-view also exports predictions for new runs.
+The original seed-42 IA and BPE runs continued from their 2,000-step search checkpoints. A fresh run trains all 9,762 steps from scratch. The weights of the original assembly-only and mixed-view runs were not kept.
 
-## 5. Final fixed-update pretrained study
-
-Prepare native token caches and download the pinned original public initializations:
+## 5. Retrain CodeBERT and UniXcoder
 
 ```bash
 python tools/prepare_pretrained.py
 ```
 
-Original public commits are recorded under `provenance/pretrained_initialization/`; model configs and native tokenizers are archived. Legacy `vocab.json`/`merges.txt` are losslessly derived from each archived `tokenizer.json` for compatibility with older Transformers versions; offline smoke checks compare their token IDs. Initialization acquisition requires network access and PyTorch>=2.6 when loading upstream PyTorch binary weights. The supplied 2.9.1 environment supports this route. `--tokenize-only` skips initialization downloads for offline evaluation/cache preparation.
+This downloads the public models and tokenizes the data. It needs internet access and PyTorch 2.6 or later. Use `--tokenize-only` to skip the download. `provenance/pretrained_initialization/` records the exact model versions.
 
 ```bash
 python tools/run_experiment.py pretrained --index 0 --dry-run
 python tools/run_experiment.py pretrained --index 0
 ```
 
-| Index | Encoder | Condition | Seeds |
+| Index | Encoder | Training | Seeds |
 |---|---|---|---|
-| 0–2 | CodeBERT | IPC-only | 42,43,44 |
-| 3–5 | CodeBERT | Joint | 42,43,44 |
-| 6–8 | UniXcoder | IPC-only | 42,43,44 |
-| 9–11 | UniXcoder | Joint | 42,43,44 |
+| 0–2 | CodeBERT | IPC-only | 42, 43, 44 |
+| 3–5 | CodeBERT | Joint | 42, 43, 44 |
+| 6–8 | UniXcoder | IPC-only | 42, 43, 44 |
+| 9–11 | UniXcoder | Joint | 42, 43, 44 |
 
-Each final run uses 9,762 optimizer updates and effective batch 256 through microbatches 16. Both conditions use full-batch gradient caching with dropout replay, the same source architecture, full 768-dimensional mean-pooled representation, and source learning rate 5e-5. Joint training adds the corrected IA assembly encoder and a training-only 768→128 projection. Its loss is MSE+γInfoNCE, with γ=.03 for CodeBERT and γ=1/5.990544826588272 for UniXcoder. The projection and assembly branch are omitted from the final source predictor.
+Each run uses 9,762 updates, batch size 256 (16 functions per step with gradient caching), and learning rate 5e-5. Joint runs add the IA assembly encoder and a 768-to-128 projection, with alignment weight γ = 0.03 for CodeBERT and 1/5.9905 for UniXcoder. Both parts are dropped at prediction time.
 
-The full validation-search implementation is retained in `experiments/pretrained_equal_steps_20261108/experiment.py`. Stages are `ipc_screen` (indices 0–5), `ipc_rank`, `ipc_promote` (0–3), `ipc_select`, `joint_screen` (0–5), `joint_rank`, `joint_promote` (0–3), `joint_select`, `final` (0–11), and `aggregate`. Run search stages in that order in a separate copy if repeating selection. Final evaluation reuses frozen selected settings; no test-based seed/configuration choice is made.
+`experiments/pretrained_equal_steps/experiment.py` also contains the validation search. Run its stages in this order: `ipc_screen`, `ipc_rank`, `ipc_promote`, `ipc_select`, `joint_screen`, `joint_rank`, `joint_promote`, `joint_select`, `final`, `aggregate`.
 
-## 6. Label recheck, training-overlap audit, and inference measurement
+## 6. Label recheck, overlap filter, and timing
 
 ```bash
 python3 tools/recheck_labels.py
 python tools/deduplicate.py --check
 python tools/deduplicate.py --raw-dir data/raw --output generated/dedup
 python tools/benchmark_inference.py --models compact_ia_joint
-# Once final pretrained checkpoints are downloaded or retrained:
 python tools/benchmark_inference.py
 ```
 
-The label recheck re-runs `llvm-mca` (`-mcpu=skylake`, 100 iterations) on the stored assembly of the 2,346 self-contained test functions listed in `results/supplement/label_recheck.jsonl` and compares IPC and total cycles with the stored labels; the recorded run with LLVM 18.1.8 reproduced all 2,346. It needs the raw test split and `llvm-mca` 18.1.8 on `PATH` or in `LLVM_BIN`.
+`recheck_labels.py` runs `llvm-mca` 18.1.8 (Skylake, 100 iterations) again on 2,346 test functions with self-contained assembly and compares the results with the stored labels. It needs the raw test split and `llvm-mca` on `PATH` or in `LLVM_BIN`.
 
-The overlap audit streams all 309,913 training functions against all 17,301 test functions. It uses normalized lexical token 5-gram set Jaccard, complete prefix-filter candidate retrieval at threshold .8, exact hashed-shingle intersections, and thresholds .8/.9/.95. It exports witnesses and masks without consulting model predictions. At .9, 12,600 full-test and 1,398 original-sample functions remain. This sensitivity analysis is not a project-disjoint train/test construction.
+`deduplicate.py` compares all 17,301 test functions with all 309,913 training functions using token 5-gram Jaccard similarity, at thresholds 0.8, 0.9, and 0.95. At 0.9, 12,600 test functions remain.
 
-Timing uses one physical GPU for all requested architectures, float32, length 512, batch sizes 1/16, 20 warmups and 100 synchronized repetitions. It times source encoding plus a dimension-matched scalar linear readout, records PyTorch allocated/reserved peaks, and measures host tokenization separately. Reference timings used archived earlier pretrained weights with the same source architectures; the portable timing command uses the downloaded final weights. Timings will depend on hardware/runtime.
+`benchmark_inference.py` times source encoding plus a linear readout on one GPU, in float32, with 512-token inputs, at batch sizes 1 and 16 (20 warmup runs, then 100 timed runs). Tokenization is timed separately. The second command needs the CodeBERT and UniXcoder checkpoints.
 
-## 7. Cluster submission
+## 7. Rebuild the corpus from AnghaBench
 
-The portable entry points contain no required account names or cluster paths. Place the commands above inside your cluster's batch script, requesting one CUDA GPU and suitable CPU/memory/time resources. The final training's logical batch 256 need not fit simultaneously in memory because the trainer uses microbatches 16. Cache generation and overlap auditing are CPU tasks; inference uses float32. Set `HF_HOME` and `MPLCONFIGDIR` to writable cache directories if needed.
-
-## 8. Rebuilding the corpus from AnghaBench
-
-The released `ipc-data.tar.gz` is the corpus used for all reported results; rebuilding it is not needed to reproduce them. `data_generation/generate_triplets.py` is the script that produced the raw records, and `data_generation/run.sh` holds the settings of the recorded run. It was run on x86-64 Linux with LLVM 18.1.8 and uses the native target; it needs Python with `tqdm`:
+You do not need this step to reproduce the results. `data_generation/generate_triplets.py` built the corpus, and `data_generation/run.sh` has the settings we used. We ran it on x86-64 Linux with LLVM 18.1.8. It needs Python with `tqdm`:
 
 ```bash
 LLVM_BIN=/usr/lib/llvm-18/bin python data_generation/generate_triplets.py \
     --bench path/to/AnghaBench --output triplets.jsonl --mcpu skylake --opt-levels O2 O3 --workers 64
 ```
 
-For each function, Clang emits LLVM IR with `-O2 -S -emit-llvm`, `llc -O2 -mcpu=skylake` lowers it to assembly, and `llvm-mca -mcpu=skylake` (default 100 iterations) analyzes that assembly. A function is kept only if all three steps succeed and the analyzer report can be parsed. The `-O3` IR is stored as an extra field (`ir_O3`) and is not used by any reported model; assembly and labels come from the `-O2` path only.
+For each function, Clang emits LLVM IR with `-O2 -S -emit-llvm`, `llc -O2 -mcpu=skylake` turns the IR into assembly, and `llvm-mca -mcpu=skylake` analyzes the assembly. A function is kept only if all three steps succeed. The `-O3` IR is stored in the field `ir_O3` but is not used.
 
-The splits are then produced by `build_splits()` in `experiments/source_ipc_baseline_20261025/archive/Experiment/prepare.py` (set `IPC_TRIPLETS` to the generated file). Each function goes to test, validation, or training according to the MD5 hash of its ID modulo 100 (0–4, 5–9, 10–99), so the assignment does not depend on file order. The released split IDs in `data/splits/` all follow this rule.
-
+`build_splits()` in `experiments/source_ipc_baseline/archive/Experiment/prepare.py` then splits the data (set `IPC_TRIPLETS` to the generated file). The split of each function depends on the MD5 hash of its ID modulo 100: 0–4 go to test, 5–9 to validation, and 10–99 to training.

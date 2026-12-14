@@ -28,17 +28,19 @@ from torch.utils.data import DataLoader, Dataset
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
-DATA_PATH   = Path(os.environ.get("IPC_TRIPLETS", Path(__file__).resolve().parents[4] / "data/raw/triplets.jsonl"))
-CACHE_DIR   = Path(__file__).resolve().parents[1] / "crossmodal_cache"
+DATA_PATH = Path(
+    os.environ.get("IPC_TRIPLETS", Path(__file__).resolve().parents[4] / "data/raw/triplets.jsonl")
+)
+CACHE_DIR = Path(__file__).resolve().parents[1] / "crossmodal_cache"
 MAX_SEQ_LEN = 512
-VAL_RATIO   = 0.05
-TEST_RATIO  = 0.05
+VAL_RATIO = 0.05
+TEST_RATIO = 0.05
 BPE_VOCAB_SIZE = 16384
 
 # evaluation budget
-EVAL_N       = 2000   # val samples for retrieval eval
-PROBE_TR_N   = 5000   # train samples to fit linear probe
-PROBE_VAL_N  = 2000   # val samples to score probe
+EVAL_N = 2000  # val samples for retrieval eval
+PROBE_TR_N = 5000  # train samples to fit linear probe
+PROBE_VAL_N = 2000  # val samples to score probe
 
 PAD_ID, UNK_ID, BOS_ID, EOS_ID = 0, 1, 2, 3
 SPECIAL_TOKENS = ["[PAD]", "[UNK]", "[BOS]", "[EOS]"]
@@ -49,8 +51,8 @@ _HEADER_RE = re.compile(
     r"^(;\s*ModuleID|source_filename|target datalayout|target triple"
     r"|@llvm\.compiler\.used|;\s*Function Attrs:)"
 )
-_ATTRS_RE       = re.compile(r"^attributes #\d+ = \{")
-_META_RE        = re.compile(r"^(!llvm\.|!\d+ = )")
+_ATTRS_RE = re.compile(r"^attributes #\d+ = \{")
+_META_RE = re.compile(r"^(!llvm\.|!\d+ = )")
 _INLINE_META_RE = re.compile(r",\s*![a-zA-Z0-9._]+ !\d+")
 
 
@@ -73,6 +75,7 @@ def strip_ir(ir: str) -> str:
 
 
 # ── Data splitting ────────────────────────────────────────────────────────────
+
 
 def _split_key(rec_id: str) -> str:
     h = int(hashlib.md5(rec_id.encode()).hexdigest(), 16) % 100
@@ -107,10 +110,13 @@ def build_splits(force: bool = False):
     for h in handles.values():
         h.close()
     total = sum(counts.values())
-    print(f"Splits done — train: {counts['train']}  val: {counts['val']}  test: {counts['test']}  (total {total})")
+    print(
+        f"Splits done — train: {counts['train']}  val: {counts['val']}  test: {counts['test']}  (total {total})"
+    )
 
 
 # ── BPE tokenizer ─────────────────────────────────────────────────────────────
+
 
 class BPETokenizer:
     """HuggingFace BPE, trained on all three modalities from the training split."""
@@ -143,6 +149,7 @@ class BPETokenizer:
 
     def load(self, path: Path):
         from tokenizers import Tokenizer
+
         self._tok = Tokenizer.from_file(str(path))
 
     def encode(self, text: str, max_len: int = MAX_SEQ_LEN) -> List[int]:
@@ -163,86 +170,388 @@ class BPETokenizer:
 # x86-64 opcode vocabulary (covers >95% of AnghaBench assembly)
 _X86_OPCODES: List[str] = [
     # data movement
-    "mov","movq","movl","movw","movb","movabs",
-    "movzx","movsx","movsxd","movzbl","movzbq","movzwl","movzwq",
-    "movsbl","movsbq","movswl","movswq",
-    "movsd","movss","movaps","movups","movapd","movupd",
-    "vmovsd","vmovss","vmovaps","vmovups","vmovapd","vmovupd","vmovdqu","vmovdqa",
-    "push","pushq","pop","popq","lea","leaq",
+    "mov",
+    "movq",
+    "movl",
+    "movw",
+    "movb",
+    "movabs",
+    "movzx",
+    "movsx",
+    "movsxd",
+    "movzbl",
+    "movzbq",
+    "movzwl",
+    "movzwq",
+    "movsbl",
+    "movsbq",
+    "movswl",
+    "movswq",
+    "movsd",
+    "movss",
+    "movaps",
+    "movups",
+    "movapd",
+    "movupd",
+    "vmovsd",
+    "vmovss",
+    "vmovaps",
+    "vmovups",
+    "vmovapd",
+    "vmovupd",
+    "vmovdqu",
+    "vmovdqa",
+    "push",
+    "pushq",
+    "pop",
+    "popq",
+    "lea",
+    "leaq",
     # arithmetic
-    "add","addq","addl","addw","addb","sub","subq","subl","subw","subb",
-    "imul","imulq","imull","mul","mulq","mull",
-    "div","divq","divl","idiv","idivq","idivl",
-    "inc","incq","incl","dec","decq","decl","neg","negq","negl",
-    "adc","sbb","cqo","cdq","cdqe","cltq","cwtl",
+    "add",
+    "addq",
+    "addl",
+    "addw",
+    "addb",
+    "sub",
+    "subq",
+    "subl",
+    "subw",
+    "subb",
+    "imul",
+    "imulq",
+    "imull",
+    "mul",
+    "mulq",
+    "mull",
+    "div",
+    "divq",
+    "divl",
+    "idiv",
+    "idivq",
+    "idivl",
+    "inc",
+    "incq",
+    "incl",
+    "dec",
+    "decq",
+    "decl",
+    "neg",
+    "negq",
+    "negl",
+    "adc",
+    "sbb",
+    "cqo",
+    "cdq",
+    "cdqe",
+    "cltq",
+    "cwtl",
     # logic / shift
-    "and","andq","andl","andw","andb","or","orq","orl","orw","orb",
-    "xor","xorq","xorl","xorw","xorb","not","notq","notl",
-    "shl","shlq","shll","shr","shrq","shrl","sar","sarq","sarl",
-    "rol","ror","rcl","rcr",
+    "and",
+    "andq",
+    "andl",
+    "andw",
+    "andb",
+    "or",
+    "orq",
+    "orl",
+    "orw",
+    "orb",
+    "xor",
+    "xorq",
+    "xorl",
+    "xorw",
+    "xorb",
+    "not",
+    "notq",
+    "notl",
+    "shl",
+    "shlq",
+    "shll",
+    "shr",
+    "shrq",
+    "shrl",
+    "sar",
+    "sarq",
+    "sarl",
+    "rol",
+    "ror",
+    "rcl",
+    "rcr",
     # compare / test
-    "cmp","cmpq","cmpl","cmpw","cmpb","test","testq","testl","testw","testb",
+    "cmp",
+    "cmpq",
+    "cmpl",
+    "cmpw",
+    "cmpb",
+    "test",
+    "testq",
+    "testl",
+    "testw",
+    "testb",
     # control flow
-    "jmp","je","jne","jz","jnz","jg","jge","jl","jle",
-    "ja","jae","jb","jbe","js","jns","jo","jno","jp","jnp",
-    "call","callq","ret","retq","leave","nop","hlt","ud2",
+    "jmp",
+    "je",
+    "jne",
+    "jz",
+    "jnz",
+    "jg",
+    "jge",
+    "jl",
+    "jle",
+    "ja",
+    "jae",
+    "jb",
+    "jbe",
+    "js",
+    "jns",
+    "jo",
+    "jno",
+    "jp",
+    "jnp",
+    "call",
+    "callq",
+    "ret",
+    "retq",
+    "leave",
+    "nop",
+    "hlt",
+    "ud2",
     # set / cmov
-    "sete","setne","setg","setge","setl","setle","seta","setae","setb","setbe",
-    "sets","setns","seto","setno",
-    "cmove","cmovne","cmovg","cmovge","cmovl","cmovle",
-    "cmova","cmovae","cmovb","cmovbe","cmovs","cmovns",
+    "sete",
+    "setne",
+    "setg",
+    "setge",
+    "setl",
+    "setle",
+    "seta",
+    "setae",
+    "setb",
+    "setbe",
+    "sets",
+    "setns",
+    "seto",
+    "setno",
+    "cmove",
+    "cmovne",
+    "cmovg",
+    "cmovge",
+    "cmovl",
+    "cmovle",
+    "cmova",
+    "cmovae",
+    "cmovb",
+    "cmovbe",
+    "cmovs",
+    "cmovns",
     # SIMD scalar/packed
-    "addps","addpd","addss","addsd","subps","subpd","subss","subsd",
-    "mulps","mulpd","mulss","mulsd","divps","divpd","divss","divsd",
-    "vaddps","vaddpd","vaddss","vaddsd","vsubps","vsubpd","vsubss","vsubsd",
-    "vmulps","vmulpd","vmulss","vmulsd","vdivps","vdivpd","vdivss","vdivsd",
-    "pxor","vpxor","pand","vpand","por","vpor","pandn","vpandn",
-    "pshufd","vpshufd","shufps","vshufps","pshufb","vpshufb",
-    "blendps","vblendps","blendvps","vblendvps",
-    "ucomisd","ucomiss","cmpps","cmppd",
+    "addps",
+    "addpd",
+    "addss",
+    "addsd",
+    "subps",
+    "subpd",
+    "subss",
+    "subsd",
+    "mulps",
+    "mulpd",
+    "mulss",
+    "mulsd",
+    "divps",
+    "divpd",
+    "divss",
+    "divsd",
+    "vaddps",
+    "vaddpd",
+    "vaddss",
+    "vaddsd",
+    "vsubps",
+    "vsubpd",
+    "vsubss",
+    "vsubsd",
+    "vmulps",
+    "vmulpd",
+    "vmulss",
+    "vmulsd",
+    "vdivps",
+    "vdivpd",
+    "vdivss",
+    "vdivsd",
+    "pxor",
+    "vpxor",
+    "pand",
+    "vpand",
+    "por",
+    "vpor",
+    "pandn",
+    "vpandn",
+    "pshufd",
+    "vpshufd",
+    "shufps",
+    "vshufps",
+    "pshufb",
+    "vpshufb",
+    "blendps",
+    "vblendps",
+    "blendvps",
+    "vblendvps",
+    "ucomisd",
+    "ucomiss",
+    "cmpps",
+    "cmppd",
     # convert
-    "cvtsi2sd","cvtsi2ss","cvttsd2si","cvttss2si","cvtsd2ss","cvtss2sd",
-    "vcvtsi2sd","vcvtsi2ss",
+    "cvtsi2sd",
+    "cvtsi2ss",
+    "cvttsd2si",
+    "cvttss2si",
+    "cvtsd2ss",
+    "cvtss2sd",
+    "vcvtsi2sd",
+    "vcvtsi2ss",
     # misc
-    "xchg","bsf","bsr","popcnt","lzcnt","tzcnt",
-    "endbr64","endbr32",
+    "xchg",
+    "bsf",
+    "bsr",
+    "popcnt",
+    "lzcnt",
+    "tzcnt",
+    "endbr64",
+    "endbr32",
 ]
 
 # LLVM IR instruction/keyword vocabulary
 _IR_KEYWORDS: List[str] = [
     # terminators
-    "ret","br","switch","indirectbr","invoke","resume","unreachable",
+    "ret",
+    "br",
+    "switch",
+    "indirectbr",
+    "invoke",
+    "resume",
+    "unreachable",
     # binary
-    "add","fadd","sub","fsub","mul","fmul","udiv","sdiv","fdiv","urem","srem","frem",
+    "add",
+    "fadd",
+    "sub",
+    "fsub",
+    "mul",
+    "fmul",
+    "udiv",
+    "sdiv",
+    "fdiv",
+    "urem",
+    "srem",
+    "frem",
     # bitwise
-    "shl","lshr","ashr","and","or","xor",
+    "shl",
+    "lshr",
+    "ashr",
+    "and",
+    "or",
+    "xor",
     # memory
-    "alloca","load","store","fence","cmpxchg","atomicrmw",
+    "alloca",
+    "load",
+    "store",
+    "fence",
+    "cmpxchg",
+    "atomicrmw",
     # GEP / cast
-    "getelementptr","trunc","zext","sext","fptrunc","fpext",
-    "fptoui","fptosi","uitofp","sitofp","ptrtoint","inttoptr","bitcast","addrspacecast",
+    "getelementptr",
+    "trunc",
+    "zext",
+    "sext",
+    "fptrunc",
+    "fpext",
+    "fptoui",
+    "fptosi",
+    "uitofp",
+    "sitofp",
+    "ptrtoint",
+    "inttoptr",
+    "bitcast",
+    "addrspacecast",
     # comparison
-    "icmp","fcmp",
+    "icmp",
+    "fcmp",
     # other
-    "phi","select","call","va_arg","landingpad","freeze",
-    "extractelement","insertelement","shufflevector","extractvalue","insertvalue",
+    "phi",
+    "select",
+    "call",
+    "va_arg",
+    "landingpad",
+    "freeze",
+    "extractelement",
+    "insertelement",
+    "shufflevector",
+    "extractvalue",
+    "insertvalue",
     # modifiers / keywords
-    "define","declare","tail","musttail","notail",
-    "nsw","nuw","exact","inbounds","volatile","atomic",
-    "nonnull","noundef","nocapture","readonly","writeonly","noalias",
+    "define",
+    "declare",
+    "tail",
+    "musttail",
+    "notail",
+    "nsw",
+    "nuw",
+    "exact",
+    "inbounds",
+    "volatile",
+    "atomic",
+    "nonnull",
+    "noundef",
+    "nocapture",
+    "readonly",
+    "writeonly",
+    "noalias",
     # types
-    "void","ptr","i1","i8","i16","i32","i64","i128",
-    "float","double","half","bfloat","x86_fp80","fp128",
+    "void",
+    "ptr",
+    "i1",
+    "i8",
+    "i16",
+    "i32",
+    "i64",
+    "i128",
+    "float",
+    "double",
+    "half",
+    "bfloat",
+    "x86_fp80",
+    "fp128",
     # icmp predicates
-    "eq","ne","ugt","uge","ult","ule","sgt","sge","slt","sle",
+    "eq",
+    "ne",
+    "ugt",
+    "uge",
+    "ult",
+    "ule",
+    "sgt",
+    "sge",
+    "slt",
+    "sle",
     # fcmp predicates
-    "oeq","ogt","oge","olt","ole","one","ord","ueq","une","uno","true","false",
+    "oeq",
+    "ogt",
+    "oge",
+    "olt",
+    "ole",
+    "one",
+    "ord",
+    "ueq",
+    "une",
+    "uno",
+    "true",
+    "false",
 ]
 
 # register class patterns  →  abstract token
 _REG_PATTERNS: List[Tuple[re.Pattern, str]] = [
     (re.compile(r"\b(rax|rbx|rcx|rdx|rsi|rdi|rsp|rbp|r8|r9|r10|r11|r12|r13|r14|r15)\b"), "[GPR64]"),
-    (re.compile(r"\b(eax|ebx|ecx|edx|esi|edi|esp|ebp|r8d|r9d|r10d|r11d|r12d|r13d|r14d|r15d)\b"), "[GPR32]"),
+    (
+        re.compile(r"\b(eax|ebx|ecx|edx|esi|edi|esp|ebp|r8d|r9d|r10d|r11d|r12d|r13d|r14d|r15d)\b"),
+        "[GPR32]",
+    ),
     (re.compile(r"\b(ax|bx|cx|dx|si|di|sp|bp|r\d+w)\b"), "[GPR16]"),
     (re.compile(r"\b(al|bl|cl|dl|sil|dil|spl|bpl|r\d+b)\b"), "[GPR8]"),
     (re.compile(r"\bzmm\d+\b"), "[SIMD512]"),
@@ -250,9 +559,9 @@ _REG_PATTERNS: List[Tuple[re.Pattern, str]] = [
     (re.compile(r"\bxmm\d+\b"), "[SIMD128]"),
     (re.compile(r"\bmm\d+\b"), "[MMX]"),
 ]
-_MEM_RE = re.compile(r"-?\d*\s*\(")       # memory operand like 8(%rsp), (%rdi)
-_IMM_RE = re.compile(r"\$-?\d+")          # immediate like $8, $-1
-_SSA_RE = re.compile(r"%\w+")             # SSA values like %3, %val
+_MEM_RE = re.compile(r"-?\d*\s*\(")  # memory operand like 8(%rsp), (%rdi)
+_IMM_RE = re.compile(r"\$-?\d+")  # immediate like $8, $-1
+_SSA_RE = re.compile(r"%\w+")  # SSA values like %3, %val
 
 
 class InstructionAwareTokenizer:
@@ -274,9 +583,19 @@ class InstructionAwareTokenizer:
         asm_toks = (
             SPECIAL_TOKENS
             + [f"[{op.upper()}]" for op in _X86_OPCODES]
-            + ["[GPR64]", "[GPR32]", "[GPR16]", "[GPR8]",
-               "[SIMD512]", "[SIMD256]", "[SIMD128]", "[MMX]",
-               "[MEM]", "[IMM]", "[LABEL]"]
+            + [
+                "[GPR64]",
+                "[GPR32]",
+                "[GPR16]",
+                "[GPR8]",
+                "[SIMD512]",
+                "[SIMD256]",
+                "[SIMD128]",
+                "[MMX]",
+                "[MEM]",
+                "[IMM]",
+                "[LABEL]",
+            ]
         )
         self._asm_vocab = {t: i for i, t in enumerate(asm_toks)}
 
@@ -303,7 +622,7 @@ class InstructionAwareTokenizer:
         with open(path, "rb") as f:
             d = pickle.load(f)
         self._asm_vocab = d["asm"]
-        self._ir_vocab  = d["ir"]
+        self._ir_vocab = d["ir"]
 
     # ── ASM encoding ────────────────────────────────────────────────────────
 
@@ -337,7 +656,7 @@ class InstructionAwareTokenizer:
             ids.extend(self._encode_asm_line(line))
             if len(ids) >= max_len - 1:
                 break
-        return (ids[: max_len - 1] + [EOS_ID])
+        return ids[: max_len - 1] + [EOS_ID]
 
     # ── IR encoding ─────────────────────────────────────────────────────────
 
@@ -368,7 +687,7 @@ class InstructionAwareTokenizer:
             ids.extend(self._encode_ir_line(line))
             if len(ids) >= max_len - 1:
                 break
-        return (ids[: max_len - 1] + [EOS_ID])
+        return ids[: max_len - 1] + [EOS_ID]
 
     # ── Source encoding (delegates to BPE) ──────────────────────────────────
 
@@ -399,6 +718,7 @@ class InstructionAwareTokenizer:
 
 # ── Dataset ───────────────────────────────────────────────────────────────────
 
+
 class TripletDataset(Dataset):
     """Loads records into memory; tokenization happens in the collate_fn."""
 
@@ -417,11 +737,11 @@ class TripletDataset(Dataset):
         r = self.records[idx]
         return {
             "source": r["source"],
-            "asm":    r["asm"],
-            "ir":     r.get("ir", ""),
-            "ir_O3":  r.get("ir_O3", ""),
-            "ipc":    float(r.get("ipc", 0.0)),
-            "rth":    float(r.get("block_rthroughput", 0.0)),
+            "asm": r["asm"],
+            "ir": r.get("ir", ""),
+            "ir_O3": r.get("ir_O3", ""),
+            "ipc": float(r.get("ipc", 0.0)),
+            "rth": float(r.get("block_rthroughput", 0.0)),
         }
 
 
@@ -441,24 +761,24 @@ def make_collate_fn(tokenizer, max_len: int = MAX_SEQ_LEN):
 
     def collate(batch: List[dict]) -> dict:
         sources = [b["source"] for b in batch]
-        asms    = [b["asm"]    for b in batch]
-        irs     = [b["ir"]     for b in batch]
+        asms = [b["asm"] for b in batch]
+        irs = [b["ir"] for b in batch]
 
         if is_bpe:
             src_ids = tokenizer.batch(sources, max_len)
-            asm_ids = tokenizer.batch(asms,    max_len)
-            ir_ids  = tokenizer.batch(irs,     max_len)
+            asm_ids = tokenizer.batch(asms, max_len)
+            ir_ids = tokenizer.batch(irs, max_len)
         else:
             src_ids = tokenizer.batch_source(sources, max_len)
-            asm_ids = tokenizer.batch_asm(asms,       max_len)
-            ir_ids  = tokenizer.batch_ir(irs,         max_len)
+            asm_ids = tokenizer.batch_asm(asms, max_len)
+            ir_ids = tokenizer.batch_ir(irs, max_len)
 
         return {
             "src_ids": src_ids,
             "asm_ids": asm_ids,
-            "ir_ids":  ir_ids,
-            "ipc":     torch.tensor([b["ipc"] for b in batch], dtype=torch.float),
-            "rth":     torch.tensor([b["rth"] for b in batch], dtype=torch.float),
+            "ir_ids": ir_ids,
+            "ipc": torch.tensor([b["ipc"] for b in batch], dtype=torch.float),
+            "rth": torch.tensor([b["rth"] for b in batch], dtype=torch.float),
         }
 
     return collate
@@ -486,6 +806,7 @@ def get_dataloaders(
 
 
 # ── Evaluation ────────────────────────────────────────────────────────────────
+
 
 @torch.no_grad()
 def _collect_embeddings(
@@ -525,9 +846,9 @@ def evaluate_retrieval(
     src_embs = _collect_embeddings(src_enc, val_loader, "src_ids", device, n)
     asm_embs = _collect_embeddings(asm_enc, val_loader, "asm_ids", device, n)
 
-    sim   = src_embs @ asm_embs.T                       # (n, n) cosine sim
-    ranks = sim.argsort(dim=1, descending=True)          # (n, n) sorted indices
-    gt    = torch.arange(sim.shape[0]).unsqueeze(1)      # (n, 1)
+    sim = src_embs @ asm_embs.T  # (n, n) cosine sim
+    ranks = sim.argsort(dim=1, descending=True)  # (n, n) sorted indices
+    gt = torch.arange(sim.shape[0]).unsqueeze(1)  # (n, 1)
 
     results = {}
     for k in ks:
@@ -542,7 +863,7 @@ def evaluate_probe(
     val_loader: DataLoader,
     device: torch.device,
     train_n: int = PROBE_TR_N,
-    val_n:   int = PROBE_VAL_N,
+    val_n: int = PROBE_VAL_N,
 ) -> Dict[str, float]:
     """
     Linear probe: predict log1p(IPC) from frozen source embeddings.
@@ -567,10 +888,10 @@ def evaluate_probe(
                     break
         return np.vstack(embs)[:n], np.concatenate(labels)[:n]
 
-    X_tr, y_tr   = collect(train_loader, src_enc, train_n)
-    X_val, y_val = collect(val_loader,   src_enc, val_n)
+    X_tr, y_tr = collect(train_loader, src_enc, train_n)
+    X_val, y_val = collect(val_loader, src_enc, val_n)
 
-    y_tr_log  = np.log1p(y_tr)
+    y_tr_log = np.log1p(y_tr)
     y_val_log = np.log1p(y_val)
 
     reg = Ridge(alpha=1.0)
@@ -581,6 +902,7 @@ def evaluate_probe(
 
 # ── Tokenizer I/O ─────────────────────────────────────────────────────────────
 
+
 def load_tokenizers() -> Tuple[BPETokenizer, InstructionAwareTokenizer]:
     bpe = BPETokenizer()
     bpe.load(CACHE_DIR / "bpe_tokenizer.json")
@@ -590,6 +912,7 @@ def load_tokenizers() -> Tuple[BPETokenizer, InstructionAwareTokenizer]:
 
 
 # ── One-time setup ────────────────────────────────────────────────────────────
+
 
 def setup(force: bool = False):
     print("=" * 60)

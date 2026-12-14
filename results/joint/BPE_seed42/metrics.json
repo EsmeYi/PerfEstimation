@@ -49,7 +49,7 @@
     }
   },
   "checkpoint_paths": {
-    "tuned": "<workdir>/ia_bpe_validation_search_20261026/trials/trial_15/checkpoint.pt",
-    "default": "<workdir>/bpe_joint_ablation_20261025/bpe_joint_seed42/checkpoint.pt"
+    "tuned": "<workdir>/ia_bpe_validation_search/trials/trial_15/checkpoint.pt",
+    "default": "<workdir>/bpe_joint_ablation/bpe_joint_seed42/checkpoint.pt"
   }
 }

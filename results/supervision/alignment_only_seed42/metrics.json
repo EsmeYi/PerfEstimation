@@ -33,6 +33,6 @@
     }
   },
   "checkpoint_paths": {
-    "ablation": "<workdir>/supervision_ablations_20261027/runs/alignment_only_seed42/checkpoint.pt"
+    "ablation": "<workdir>/supervision_ablations/runs/alignment_only_seed42/checkpoint.pt"
   }
 }
