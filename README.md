@@ -11,7 +11,6 @@ Python 3.11+ and the standard library only:
 ```bash
 git clone https://github.com/EsmeYi/PerfEstimation.git
 cd PerfEstimation
-python3 tools/verify_package.py
 python3 tools/reproduce_results.py
 ```
 
@@ -32,7 +31,7 @@ The filtered subset removes test functions whose normalized token 5-gram Jaccard
 
 ## Evaluate a released model
 
-Checkpoints and the corpus are on [Figshare](https://doi.org/10.6084/m9.figshare.35263645) (6 GB); the download script checks them against [`artifacts/manifest.json`](artifacts/manifest.json).
+Checkpoints and the corpus are on [Figshare](https://doi.org/10.6084/m9.figshare.35263645) (6 GB). The download script reads the asset list from [`artifacts/manifest.json`](artifacts/manifest.json).
 
 ```bash
 python3 tools/download_artifacts.py --group data
@@ -59,6 +58,6 @@ All runs use 9,762 updates, batch size 256, and seeds 42/43/44. See [REPRODUCING
 | `data/`, `data_generation/` | Tokenizers, split IDs, Ridge sample; corpus construction and labeling |
 | `experiments/`, `tools/` | Training code; evaluation, reproduction, and download scripts |
 | `results/` | Per-function predictions, metrics, overlap masks, inference measurements |
-| `configs/`, `environment/`, `provenance/` | Frozen settings, dependency pins, hashes |
+| `configs/`, `environment/`, `provenance/` | Frozen settings, dependency pins, cache records |
 
 The label is `llvm-mca` 18.1.8 static IPC (Skylake, 100 iterations), not measured runtime. [RESULT_MAP.md](docs/RESULT_MAP.md) links each table in the paper to its files; data and model terms are in [DATA_AND_LICENSING.md](docs/DATA_AND_LICENSING.md).

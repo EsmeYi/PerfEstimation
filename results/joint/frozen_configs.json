@@ -1,5 +1,4 @@
 {
-  "selection_source_sha256": "2c8003f731265cd6e739816846cf811b50547c15dc192e8b82cc4303a5f16de9",
   "selection_rule": "highest fixed validation probe R2 after full-budget promotion; no test scores used",
   "seeds": [
     42,

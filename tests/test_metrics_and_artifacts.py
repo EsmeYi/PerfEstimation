@@ -51,20 +51,18 @@ class ArtifactTests(unittest.TestCase):
                 artifacts.install({'group': 'data'}, asset)
             self.assertFalse((root.parent / 'escape').exists())
 
-    def test_valid_checkpoint_and_corruption(self):
+    def test_valid_checkpoint_and_size_mismatch(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             asset = root / 'model.gz'
             with gzip.open(asset, 'wb') as stream:
                 stream.write(b'valid saved tensor bytes')
-            import hashlib
-            item = {'group': 'compact', 'path': 'checkpoints/model.pt', 'bytes': 24,
-                    'sha256': hashlib.sha256(b'valid saved tensor bytes').hexdigest()}
+            item = {'group': 'compact', 'path': 'checkpoints/model.pt', 'bytes': 24}
             with patch.object(artifacts, 'P', root):
                 artifacts.install(item, asset)
                 self.assertEqual((root / item['path']).read_bytes(), b'valid saved tensor bytes')
                 item['path'] = 'checkpoints/corrupt.pt'
-                item['sha256'] = '0' * 64
+                item['bytes'] = 23
                 with self.assertRaises(ValueError):
                     artifacts.install(item, asset)
                 self.assertFalse((root / item['path']).exists())

@@ -5065,22 +5065,16 @@
   "features_note": "AT&T instruction parser ignores labels/directives/comments; memory operands use parentheses; opcode categories include suffixes; source comments and literals removed.",
   "train": {
     "n": 309913,
-    "sha256": "e9d3461e61f85ca85426d0cc17fe90d62d192b91b61483e135502459e8775415",
-    "hash_scope": "full file",
     "n_asm_tokens": 5000,
     "seconds": 137.89217538014054
   },
   "val": {
     "n": 2000,
-    "sha256": "05a2739605b092eaa81ebc5b0643a7f810c6b31082ae682094e990d44b639815",
-    "hash_scope": "first2000 records",
     "n_asm_tokens": 2000,
     "seconds": 1.3693045731633902
   },
   "test": {
     "n": 2000,
-    "sha256": "078b88c23036473d6bd546b057e8220d6f2456335c169fcf77ec547aefe5442a",
-    "hash_scope": "first2000 records",
     "n_asm_tokens": 2000,
     "seconds": 1.4010220440104604
   }

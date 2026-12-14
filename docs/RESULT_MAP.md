@@ -13,6 +13,5 @@
 | Matched-seed gains and threshold checks | `results/expanded/full_filtered_per_seed.csv` | Same command → `generated/expanded_per_seed.csv` |
 | Label recheck on 2,346 test functions (Experimental Setup, Data) | `results/supplement/label_recheck.jsonl` | `python3 tools/recheck_labels.py` (needs raw data and `llvm-mca` 18.1.8) |
 | Fig. 3, supervision prediction distributions | `results/supervision/`, `results/joint/` | `python tools/plot_ablation_predictions.py` |
-| Tokenizer structure and coverage | `data/tokenizers/tokenizer_spec.json`, `provenance/*cache_manifest.json` | `tools/validate_tokenization.py`, `tools/build_caches.py` |
+| Tokenizer structure and coverage | `data/tokenizers/tokenizer_spec.json`, `provenance/*cache_manifest.json` | `tools/build_caches.py` |
 | Corpus construction and split rule (Experimental Setup, Data) | `data_generation/`, `prepare.py` `build_splits()` | See REPRODUCING.md, Section 8 |
-| Dataset and label fingerprints | `provenance/raw_data_manifest.json`, `provenance/source_cache_manifest.json` | `tools/verify_package.py --raw-data` |

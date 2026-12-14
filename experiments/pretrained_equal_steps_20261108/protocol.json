@@ -39,7 +39,6 @@
   "alignment": "correctedIA254 assemblyEncoder4layers256hidden->128; training-only source768->128 linearprojection; symmetric full256 InfoNCE,tau.05,label_smoothing.05",
   "fresh_pretrained_initialization": true,
   "resume_only_within_same_candidate": true,
-  "probe_indices_sha256": "ff62f51865a9c3e52507f2d4744ac8a8703265179030ebf5b639b83a847cf0d6",
   "test_n": 2000,
   "validation_n": 2000,
   "gpu": "NVIDIA GH200",

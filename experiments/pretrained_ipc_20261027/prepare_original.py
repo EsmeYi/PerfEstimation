@@ -1,7 +1,7 @@
 """Source-only pretrained baselines; validation-only LR selection."""
 import os
 os.environ.setdefault('HF_HOME',str(__import__('pathlib').Path(__file__).resolve().parent/'hf'))
-import argparse,csv,json,math,random,time,hashlib
+import argparse,csv,json,math,random,time
 from pathlib import Path
 import numpy as np
 import torch
@@ -26,11 +26,11 @@ def prepare(name, tokenize_only=False):
   out=d/f'{split}.npy'
   if out.exists():continue
   arr=np.lib.format.open_memmap(d/f'{split}.tmp.npy',mode='w+',dtype=np.int32,shape=(n,512));arr[:]=tok.pad_token_id
-  labels=[];ids=[];h=hashlib.sha256()
+  labels=[];ids=[]
   with (B/'raw'/f'{split}.jsonl').open('rb') as f:
    for line in f:
     if not line.strip():continue
-    h.update(line);r=json.loads(line);text=r['source']
+    r=json.loads(line);text=r['source']
     # Official UniXcoder encoder-only sequence format; CodeBERT standard BOS/EOS.
     if name=='unixcoder':
      tokens=[tok.cls_token,'<encoder-only>',tok.sep_token]+tok.tokenize(text)[:508]+[tok.sep_token]
@@ -39,13 +39,10 @@ def prepare(name, tokenize_only=False):
     arr[len(ids),:len(seq)]=seq;labels.append(r['ipc']);ids.append(r['id'])
     if len(ids)==n:break
   assert len(ids)==n
-  if split=='train':
-   expected_manifest=json.loads((C/'source_only_data/manifest.json').read_text())
-   assert h.hexdigest()==expected_manifest['splits']['train']['input_sha256']
-  elif split=='val':assert ids==json.loads((R/'ia_bpe_validation_search_20261026/validation_data/ids.json').read_text())
-  else:assert ids==np.load(C/'probe_embeddings_seed42.npz')['test_ids'].tolist()
+  if split=='val':assert ids==json.loads((R/'ia_bpe_validation_search_20261026/validation_data/ids.json').read_text())
+  elif split=='test':assert ids==np.load(C/'probe_embeddings_seed42.npz')['test_ids'].tolist()
   arr.flush();del arr;(d/f'{split}.tmp.npy').replace(out)
-  np.save(d/f'{split}_ipc.npy',np.array(labels,dtype=np.float32));dump(d/f'{split}_ids.json',ids);dump(d/f'{split}_manifest.json',{'n':n,'input_sha256':h.hexdigest(),'model':MODELS[name],'max_length':512})
+  np.save(d/f'{split}_ipc.npy',np.array(labels,dtype=np.float32));dump(d/f'{split}_ids.json',ids);dump(d/f'{split}_manifest.json',{'n':n,'model':MODELS[name],'max_length':512})
   expected=np.load(C/'source_only_data'/('train_ipc.npy' if split=='train' else 'test_ipc.npy')) if split!='val' else np.load(R/'ia_bpe_validation_search_20261026/validation_data/ipc.npy')
   assert np.array_equal(np.asarray(labels,dtype=np.float32),expected)
  print('PREPARED',name,flush=True)

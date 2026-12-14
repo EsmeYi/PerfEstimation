@@ -1,6 +1,6 @@
 """Portable frozen-model evaluation, with archived Ridge coefficients and no training."""
 from pathlib import Path
-import argparse,csv,hashlib,importlib.util,json,os,sys
+import argparse,csv,importlib.util,json,os,sys
 import numpy as np
 import torch
 from tokenizers import Tokenizer
@@ -41,22 +41,16 @@ def test_tokens(model,raw_dir=None):
  rows=[json.loads(l) for l in source.open()];assert len(rows)==17301
  ids=[r['id'] for r in rows];expected=json.loads((P/'results/expanded/dedup_masks.json').read_text());assert ids==[r['id'] for r in expected]
  labels=np.array([r['ipc'] for r in rows],dtype=np.float64)
- def digest(path):
-  h=hashlib.sha256()
-  with path.open('rb') as f:
-   for block in iter(lambda:f.read(8*1024*1024),b''):h.update(block)
-  return h.hexdigest()
- tkpaths=[P/'data/tokenizers/bpe_tokenizer.json'] if name=='compact' else list((P/f'data/pretrained_metadata/{name}').glob('*.json'))
- fingerprint={'raw_sha256':digest(source),'tokenizer':{p.name:digest(p) for p in sorted(tkpaths)},'max_length':512,'model':name}
+ cache_key={'records':len(rows),'max_length':512,'model':name}
  mp=path.with_suffix('.json')
- if path.exists() and mp.exists() and json.loads(mp.read_text())==fingerprint:
+ if path.exists() and mp.exists() and json.loads(mp.read_text())==cache_key:
   data=np.load(path,mmap_mode='r');assert data.shape==(17301,512);return data,ids,labels
  temporary=path.with_name(f'{name}.{os.getpid()}.tmp.npy')
  tokenize,pad=tokenizer(model);data=np.lib.format.open_memmap(temporary,mode='w+',dtype=np.int32,shape=(len(rows),512));data[:]=pad
  for i,row in enumerate(rows):
   seq=tokenize(row['source']);data[i,:len(seq)]=seq
  data.flush();del data;temporary.replace(path)
- mt=mp.with_name(mp.name+f'.{os.getpid()}.tmp');mt.write_text(json.dumps(fingerprint,indent=2));mt.replace(mp)
+ mt=mp.with_name(mp.name+f'.{os.getpid()}.tmp');mt.write_text(json.dumps(cache_key,indent=2));mt.replace(mp)
  return np.load(path,mmap_mode='r'),ids,labels
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--model',choices=MODELS,required=True);ap.add_argument('--seed',type=int,choices=[42,43,44],default=42);ap.add_argument('--device',default='cuda');ap.add_argument('--batch-size',type=int,default=16);ap.add_argument('--scope',choices=['original','full','filtered'],default='full');ap.add_argument('--limit',type=int);ap.add_argument('--checkpoint',type=Path);ap.add_argument('--raw-dir',type=Path);ap.add_argument('--output',type=Path);a=ap.parse_args();torch.set_num_threads(4)

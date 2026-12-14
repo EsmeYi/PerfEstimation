@@ -4,7 +4,6 @@
   "source_partition": "train",
   "record_index_zero_based": 395,
   "source_path": "data/raw/train.jsonl",
-  "raw_record_sha256": "f790c34081c6124eacb0629c0a9bc716983a02d22bf9130f6dbd5dccededfb4e",
   "record": {
     "id": "8cc/extr_vector.c_max.c",
     "source": "#define NULL ((void*)0)\ntypedef unsigned long size_t;  // Customize by platform.\ntypedef long intptr_t; typedef unsigned long uintptr_t;\ntypedef long scalar_t__;  // Either arithmetic or pointer type.\n/* By default, we understand bool (as a convenience). */\ntypedef int bool;\n#define false 0\n#define true 1\n\n/* Forward declarations */\n\n/* Type definitions */\n\n/* Variables and functions */\n\n__attribute__((used)) static int max(int a, int b) {\n    return a > b ? a : b;\n}",

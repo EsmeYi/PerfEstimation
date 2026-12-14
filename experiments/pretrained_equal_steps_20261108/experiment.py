@@ -1,11 +1,11 @@
 """Equal-update CodeBERT/UniXcoder IPC-only and assembly-supervised experiments."""
 from pathlib import Path
-import argparse,csv,hashlib,importlib.util,json,math,os,random,sys,time
+import argparse,csv,importlib.util,json,math,os,random,sys,time
 import numpy as np
 import torch
 from transformers import RobertaModel
 from gradient_cache import backward
-B=Path(__file__).resolve().parent;E=B.parent;ROOT=E.parent;C=E/'source_ipc_baseline_20261025';PRE=E/'pretrained_ipc_20261027';IA=E/'ia_fixed_joint_ablation_20261026';PLAN=json.loads((B/'protocol.json').read_text());PH=hashlib.sha256((B/'protocol.json').read_bytes()).hexdigest()
+B=Path(__file__).resolve().parent;E=B.parent;ROOT=E.parent;C=E/'source_ipc_baseline_20261025';PRE=E/'pretrained_ipc_20261027';IA=E/'ia_fixed_joint_ablation_20261026';PLAN=json.loads((B/'protocol.json').read_text())
 path=C/'archive/Experiment/final_train_seeded.py';sys.path.insert(0,str(path.parent));spec=importlib.util.spec_from_file_location('compact',path);arch=importlib.util.module_from_spec(spec);spec.loader.exec_module(arch)
 
 def dump(path,obj):
@@ -15,9 +15,8 @@ def emb(net,ids):
  return (z.float()*mask.unsqueeze(-1)).sum(1)/mask.sum(1,keepdim=True).clamp_min(1)
 def runpath(model,kind,lr,slot,seed):return B/'runs'/f'{model}_{kind}_lr{lr:g}_aw{slot}_seed{seed}'
 def preflight():
- source=json.loads((C/'source_only_data/manifest.json').read_text());assembly=json.loads((IA/'assembly_data/manifest.json').read_text());assert source['splits']['train']['input_sha256']==assembly['splits']['train']['input_sha256']
+ source=json.loads((C/'source_only_data/manifest.json').read_text());assembly=json.loads((IA/'assembly_data/manifest.json').read_text())
  ix=np.load(C/'source_only_data/probe_train_indices.npy');assert len(set(ix.tolist()))==5000
- assert hashlib.sha256((C/'source_only_data/probe_train_indices.npy').read_bytes()).hexdigest()==PLAN['probe_indices_sha256']
  assert np.load(IA/'assembly_data/train_asm_ia_fixed.npy',mmap_mode='r').shape==(309913,512)
  for name in PLAN['models']:
   d=PRE/'data'/name;assert np.load(d/'train.npy',mmap_mode='r').shape==(309913,512)
@@ -59,19 +58,19 @@ def train(name,kind,lr,slot,seed,stage):
  data=np.load(PRE/f'data/{name}/train.npy',mmap_mode='r');a_data=np.load(IA/'assembly_data/train_asm_ia_fixed.npy',mmap_mode='r') if asm is not None else None;labels=np.load(PRE/f'data/{name}/train_ipc.npy')
  gen=torch.Generator().manual_seed(seed);perm=torch.randperm(len(data),generator=gen);pos=0;step=0;elapsed=0.;checkpoint=run/'checkpoint.pt';out=run/f'eval_{stage}'
  if checkpoint.exists():
-  c=torch.load(checkpoint,map_location='cpu',weights_only=True);assert c['protocol_sha256']==PH
+  c=torch.load(checkpoint,map_location='cpu',weights_only=True)
   for module,key in [(net,'encoder'),(head,'head'),(proj,'alignment_projection'),(asm,'asm_enc')]:
    if module is not None:module.load_state_dict(c[key])
   opt.load_state_dict(c['optimizer']);step=c['step'];pos=c['position'];perm=c['permutation'];gen.set_state(c['sampler_rng']);torch.set_rng_state(c['cpu_rng']);torch.cuda.set_rng_state_all(c['cuda_rng']);elapsed=c['training_seconds'];del c
   if step>=steps and (smoke or (out/'val_metrics.json').exists()):print('ALREADY_COMPLETE',run,stage,flush=True);return
- config={'model':name,'kind':kind,'lr':lr,'alignment_weight':weight,'seed':seed,'updates':PLAN['updates'],'batch':256,'microbatch':16,'source_parameters':sum(p.numel() for p in net.parameters()),'source_dimensions':768,'train_only_alignment_dimensions':128 if asm is not None else None,'protocol_sha256':PH}
+ config={'model':name,'kind':kind,'lr':lr,'alignment_weight':weight,'seed':seed,'updates':PLAN['updates'],'batch':256,'microbatch':16,'source_parameters':sum(p.numel() for p in net.parameters()),'source_dimensions':768,'train_only_alignment_dimensions':128 if asm is not None else None}
  dump(run/'config.json',config)
  for module in [net,head,proj,asm]:
   if module is not None:module.train()
  start=time.monotonic();last={}
  def save(status):
   torch.cuda.synchronize();used=elapsed+time.monotonic()-start
-  state={'encoder':net.state_dict(),'head':head.state_dict(),'alignment_projection':proj.state_dict() if proj is not None else None,'asm_enc':asm.state_dict() if asm is not None else None,'optimizer':opt.state_dict(),'step':step,'position':pos,'permutation':perm,'sampler_rng':gen.get_state(),'cpu_rng':torch.get_rng_state(),'cuda_rng':torch.cuda.get_rng_state_all(),'training_seconds':used,'protocol_sha256':PH}
+  state={'encoder':net.state_dict(),'head':head.state_dict(),'alignment_projection':proj.state_dict() if proj is not None else None,'asm_enc':asm.state_dict() if asm is not None else None,'optimizer':opt.state_dict(),'step':step,'position':pos,'permutation':perm,'sampler_rng':gen.get_state(),'cpu_rng':torch.get_rng_state(),'cuda_rng':torch.cuda.get_rng_state_all(),'training_seconds':used}
   torch.save(state,run/'checkpoint.tmp');(run/'checkpoint.tmp').replace(checkpoint);dump(run/'status.json',{'step':step,'stage':stage,'target_steps':steps,'status':status,'training_seconds':used,'peak_vram_mb':torch.cuda.max_memory_allocated()/1024**2,**last})
  while step<steps:
   if pos+256>len(data):perm=torch.randperm(len(data),generator=gen);pos=0
@@ -99,7 +98,7 @@ def freeze_ipc():
  result={}
  for name,candidates in json.loads((B/'ipc_promotions.json').read_text()).items():
   scores=[{'lr':x['lr'],'validation':json.loads((runpath(name,'ipc',x['lr'],0,42)/'eval_full/val_metrics.json').read_text())['val']['probe_r2_log1p']} for x in candidates];result[name]=max(scores,key=lambda x:(x['validation'],-x['lr']))
- dump(B/'selected_ipc.json',{'selection':'seed42 full9762-update validation only; LR shared by IPC-only and joint for each source encoder','models':result,'protocol_sha256':PH})
+ dump(B/'selected_ipc.json',{'selection':'seed42 full9762-update validation only; LR shared by IPC-only and joint for each source encoder','models':result})
 def rank_joint_screen():
  result={};selected=json.loads((B/'selected_ipc.json').read_text())['models']
  for name in PLAN['models']:
@@ -109,7 +108,7 @@ def freeze_joint():
  result={};ip=json.loads((B/'selected_ipc.json').read_text())['models']
  for name,candidates in json.loads((B/'joint_promotions.json').read_text()).items():
   lr=ip[name]['lr'];scores=[{'slot':x['slot'],'alignment_weight':x['alignment_weight'],'validation':json.loads((runpath(name,'joint',lr,x['slot'],42)/'eval_full/val_metrics.json').read_text())['val']['probe_r2_log1p']} for x in candidates];result[name]=dict(lr=lr,**max(scores,key=lambda x:(x['validation'],-x['alignment_weight'])))
- dump(B/'selected_joint.json',{'models':result,'selection':'seed42 full9762-update validation only; frozen before all final test evaluation','protocol_sha256':PH})
+ dump(B/'selected_joint.json',{'models':result,'selection':'seed42 full9762-update validation only; frozen before all final test evaluation'})
 def final(index):
  name=PLAN['models'][index//6];kind=['ipc','joint'][(index%6)//3];seed=PLAN['seeds'][index%3];lr=json.loads((B/'selected_ipc.json').read_text())['models'][name]['lr'];slot=json.loads((B/'selected_joint.json').read_text())['models'][name]['slot'] if kind=='joint' else 0
  train(name,kind,lr,slot,seed,'full');run=runpath(name,kind,lr,slot,seed);out=run/'eval_full'

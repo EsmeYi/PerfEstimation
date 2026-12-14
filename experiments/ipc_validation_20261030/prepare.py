@@ -1,5 +1,5 @@
 """Compute the hand-crafted source and assembly features used by the feature baselines."""
-import csv,hashlib,importlib.util,json,re,sys,time
+import csv,importlib.util,json,re,sys,time
 from pathlib import Path
 import numpy as np
 BASE=Path(__file__).resolve().parent
@@ -46,10 +46,10 @@ def main():
  for split in ['train','val','test']:
   out=BASE/f'{split}_cache.npz'
   if out.exists():print('CACHE_EXISTS',split,flush=True);continue
-  xs=[];ys=[];ids=[];ts=[];ti=[];sha=hashlib.sha256();start=time.monotonic()
+  xs=[];ys=[];ids=[];ts=[];ti=[];start=time.monotonic()
   with (RAW/f'{split}.jsonl').open('rb') as f:
    for i,line in enumerate(f):
-    sha.update(line);row=json.loads(line)
+    row=json.loads(line)
     xs.append(features(row));ys.append(float(row['ipc']));ids.append(row['id'])
     if split!='train' or i in selected:
      seq=tok.encode(row['asm']);pad=np.zeros(512,np.uint16);pad[:len(seq)]=seq;ts.append(pad);ti.append(i)
@@ -62,7 +62,7 @@ def main():
   elif split=='val':assert ids==val_ids
   else:assert ids==ref['test_ids'].tolist()
   np.savez_compressed(out,x=np.asarray(xs,np.float64),ipc=np.array(ys,np.float64),ids=np.array(ids),asm_tokens=np.array(ts),token_indices=np.array(ti))
-  manifest[split]={'n':len(ids),'sha256':sha.hexdigest(),'hash_scope':'full file' if split=='train' else 'first2000 records','n_asm_tokens':len(ts),'seconds':time.monotonic()-start}
+  manifest[split]={'n':len(ids),'n_asm_tokens':len(ts),'seconds':time.monotonic()-start}
   print('PREPARED',split,manifest[split],flush=True)
  (BASE/'feature_manifest.json').write_text(json.dumps(manifest,indent=2))
 if __name__=='__main__':main()

@@ -2,7 +2,7 @@
 import os
 os.environ.setdefault('MPLCONFIGDIR',str(__import__('pathlib').Path(__file__).resolve().parents[1]/'generated/.mpl-cache'))
 from pathlib import Path
-import csv,hashlib,json,math
+import csv,json,math
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -23,7 +23,7 @@ for model,params,metrics,paths in models:
   assert np.isfinite(x).all() and np.isfinite(y).all()
   if reference is None:reference=(ids,x.copy())
   assert ids==reference[0] and np.array_equal(x,reference[1])
-  xs.extend(x);ys.extend(y);sources.append({'path':str(path),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+  xs.extend(x);ys.extend(y);sources.append({'path':str(path)})
  arrays.append((np.array(xs),np.array(ys)))
 low=math.floor(min(0.,*[float(np.min(a)) for pair in arrays for a in pair])*2)/2
 high=math.ceil(max(float(np.max(a)) for pair in arrays for a in pair)*2)/2

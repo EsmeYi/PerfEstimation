@@ -1,6 +1,6 @@
 # Data lineage and attribution
 
-The raw corpus contains AnghaBench-derived C functions, compiled assembly and recorded static IPC labels. The original partitions contain 309,913 training, 17,150 validation, and 17,301 test functions. The paper's numerical target is the LLVM-MCA 18.1.8 Skylake analysis result with 100 iterations. Raw-file hashes and cache provenance are retained, and `data_generation/` contains the script that built the corpus.
+The raw corpus contains AnghaBench-derived C functions, compiled assembly and recorded static IPC labels. The original partitions contain 309,913 training, 17,150 validation, and 17,301 test functions. The paper's numerical target is the LLVM-MCA 18.1.8 Skylake analysis result with 100 iterations. Raw-file sizes and cache provenance are retained, and `data_generation/` contains the script that built the corpus.
 
 AnghaBench is described by Da Silva et al., *AnghaBench: A Suite with One Million Compilable C Benchmarks for Code-Size Reduction*, CGO 2021. Source functions originate in multiple upstream projects. This package does not replace their authorship or licensing terms, and no new license is assigned to third-party code or data.
 

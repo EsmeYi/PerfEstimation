@@ -5,7 +5,6 @@ Run commands at the repository root. New outputs go under ignored `generated/` o
 ## 1. Offline result reconstruction
 
 ```bash
-python3 tools/verify_package.py
 python3 tools/reproduce_results.py
 ```
 
@@ -26,7 +25,7 @@ python3 tools/download_artifacts.py --group data
 python3 tools/download_artifacts.py --group compact
 ```
 
-Downloads and decompressed checkpoint files are checked against SHA-256. The corpus creates `data/raw/{train,val,test}.jsonl`, approximately 3 GB in total. Model archives preserve the saved tensor precision and omit optimizer/RNG state; they are for evaluation, not training resume. [ARTIFACTS.md](ARTIFACTS.md) records checkpoint coverage.
+The corpus creates `data/raw/{train,val,test}.jsonl`, approximately 3 GB in total. Model archives preserve the saved tensor precision and omit optimizer/RNG state; they are for evaluation, not training resume. [ARTIFACTS.md](ARTIFACTS.md) records checkpoint coverage.
 
 For CUDA training/evaluation, install a matching PyTorch build and the versions in `environment/requirements-training.txt`. The compact models were trained and evaluated with PyTorch 2.5.1 on A100 GPUs, and the reference timing run used the same A100 environment. The final pretrained study used Python 3.13.5 and PyTorch 2.9.1/CUDA 12.9 on GH200 GPUs. Exact observed records are in `environment/`; the current dependency file targets the final trainer. GPU/software versions can change floating-point results and timing.
 

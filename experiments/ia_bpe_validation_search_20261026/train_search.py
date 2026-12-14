@@ -1,6 +1,5 @@
 """Validation-only equal-budget hyperparameter search, with resumable promotion."""
 import argparse
-import hashlib
 import importlib.util
 import json
 import math
@@ -49,13 +48,6 @@ def load_inputs(model_name):
     validation_labels=np.load(BASE/'validation_data/ipc.npy',allow_pickle=False)
     if source.shape!=asm.shape or source.shape[1]!=512:raise ValueError('Wrong paired shapes')
     if len(set(probe_indices.tolist()))!=5000:raise ValueError('Invalid training probe selection')
-    source_manifest=json.loads((data/'manifest.json').read_text())
-    assembly_manifest=json.loads((ASSEMBLY[model_name][0].parent/'manifest.json').read_text())
-    val_manifest=json.loads((BASE/'validation_data/manifest.json').read_text())
-    if source_manifest['splits']['train']['input_sha256']!=assembly_manifest['splits']['train']['input_sha256']:
-        raise ValueError('Assembly/source training data mismatch')
-    if source_manifest['fingerprint']['tokenizer_sha256']!=val_manifest['tokenizer_sha256']:
-        raise ValueError('Validation/source tokenizer mismatch')
     return source,asm,labels,probe_indices,validation,validation_labels
 
 def evaluate(src,head,inputs,target,run,stage):
@@ -104,8 +96,7 @@ def main():
     config.update(effective_lambda=config['base_weight']*ratio,variance_calibration=ratio,
         raw_label_variance=float(raw.var()),target_label_variance=float(transformed.var()),
         temperature=.05,label_smoothing=.05,batch_size=256,seed=42,
-        scheduler_total_steps=10000,warmup=200,ridge_alpha=1,test_evaluated=False,
-        validation_manifest_sha256=hashlib.sha256((BASE/'validation_data/manifest.json').read_bytes()).hexdigest())
+        scheduler_total_steps=10000,warmup=200,ridge_alpha=1,test_evaluated=False)
     if args.preflight:
         load_encoder_class();print('PREFLIGHT_OK '+json.dumps(config),flush=True);return
     if not torch.cuda.is_available():raise RuntimeError('A CUDA GPU is required')

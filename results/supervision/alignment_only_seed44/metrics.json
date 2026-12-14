@@ -2,7 +2,6 @@
   "model": "alignment_only",
   "seed": 44,
   "selection": "ablations use previously frozen full IA hyperparameters; no ablation tuning",
-  "frozen_configs_sha256": "59c26d5cb322c6441fcd2b00a593ae1e071c27278841adcb64618ccc7a2e0c38",
   "tuned_config": {
     "model": "IA",
     "trial_id": 7,
