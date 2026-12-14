@@ -1,12 +1,12 @@
 # Source-Level Static Performance Estimation through Assembly-Supervised Learning
 
-Replication package for the paper. During training, paired assembly and static IPC labels supervise a source-code encoder; at prediction time, only the source is needed. The package covers a compact Transformer, CodeBERT, and UniXcoder, each trained IPC-only and jointly with assembly.
+Code and results for the paper. The model predicts the static IPC of a C function from its source. Assembly is used only in training. We test a small Transformer, CodeBERT, and UniXcoder, each trained with and without assembly.
 
 ![Overview of the approach](docs/figures/overview.png)
 
 ## Reproduce the reported numbers (no GPU)
 
-Python 3.11+ and the standard library only:
+Needs Python 3.11+ and no other packages:
 
 ```bash
 git clone https://github.com/EsmeYi/PerfEstimation.git
@@ -14,9 +14,9 @@ cd PerfEstimation
 python3 tools/reproduce_results.py
 ```
 
-This recomputes R², IPC MAE, and Spearman ρ from the 53 archived prediction files and writes `generated/tables.md`.
+This recomputes R², IPC MAE, and Spearman ρ from the 53 saved prediction files and writes `generated/tables.md`.
 
-R² on log(1+IPC), mean ± SD over seeds 42/43/44:
+R² on log(1+IPC), mean ± SD over seeds 42, 43, 44:
 
 | Encoder / supervision | All 17,301 test functions | Filtered 12,600 |
 |---|---:|---:|
@@ -55,9 +55,9 @@ All runs use 9,762 updates, batch size 256, and seeds 42/43/44. See [REPRODUCING
 
 | Path | Contents |
 |---|---|
-| `data/`, `data_generation/` | Tokenizers, split IDs, Ridge sample; corpus construction and labeling |
-| `experiments/`, `tools/` | Training code; evaluation, reproduction, and download scripts |
+| `data/`, `data_generation/` | Tokenizers, split IDs, Ridge sample, corpus scripts |
+| `experiments/`, `tools/` | Training, evaluation, and download scripts |
 | `results/` | Per-function predictions, metrics, overlap masks, inference measurements |
-| `configs/`, `environment/`, `provenance/` | Frozen settings, dependency pins, cache records |
+| `configs/`, `environment/`, `provenance/` | Settings, dependency versions, cache records |
 
-The label is `llvm-mca` 18.1.8 static IPC (Skylake, 100 iterations), not measured runtime. [RESULT_MAP.md](docs/RESULT_MAP.md) links each table in the paper to its files; data and model terms are in [DATA_AND_LICENSING.md](docs/DATA_AND_LICENSING.md).
+Labels are static IPC from `llvm-mca` 18.1.8 (Skylake, 100 iterations). [RESULT_MAP.md](docs/RESULT_MAP.md) maps each paper table to its files. [DATA_AND_LICENSING.md](docs/DATA_AND_LICENSING.md) covers licenses.
